@@ -15,6 +15,8 @@
             projects: 'Projekti',
             menuDesc: 'Digitalni i fizički paketi brendiranja za kafiće, restorane i\u00a0klubove.',
             pressDesc: 'Dnevni agregat novosti i\u00a0igrice.',
+            paperDesc: 'CSS UI kit u\u00a0stilu nacrta, bez JavaScripta.',
+            boardDesc: 'Logička ploča izrađena na Blueprint\u00a0Paperu.',
             contact: 'Kontakt',
         },
         en: {
@@ -28,6 +30,8 @@
             projects: 'Projects',
             menuDesc: 'Digital and physical branding packages for cafés, restaurants and\u00a0clubs.',
             pressDesc: 'Daily news aggregator and\u00a0games.',
+            paperDesc: 'A blueprint-styled CSS UI kit, no JavaScript\u00a0needed.',
+            boardDesc: 'A logic board built on Blueprint\u00a0Paper.',
             contact: 'Contact',
         },
     };

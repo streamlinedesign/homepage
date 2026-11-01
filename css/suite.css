@@ -174,10 +174,30 @@ body {
 
 /* ---------- project sheets ---------- */
 
-#projects {
+/* the sections stand side by side on one row of the sheet: Projekti takes
+   three card columns, Blueprint two, with a wider gap between the groups.
+   Both share one column grid (subgrid), so every card is the same width */
+.sections {
+    --section-gap: var(--space-6);  /* extra space between two sections */
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) var(--section-gap) repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-7);
+    align-items: start;
     padding-top: var(--board-top);
     padding-bottom: calc(var(--space-9) * 2);  /* clear of the fixed footer */
-    scroll-margin-top: var(--space-4);
+}
+
+.sections > section {
+    display: grid;
+    grid-template-columns: subgrid;
+}
+
+#projects { grid-column: 1 / 4; }
+#blueprint { grid-column: 5 / 7; }
+
+.sections .section-head {
+    grid-column: 1 / -1;
 }
 
 .section-head {
@@ -185,9 +205,10 @@ body {
 }
 
 .project-list {
+    grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-8);
+    grid-template-columns: subgrid;
+    row-gap: var(--space-7);
 }
 
 /* solid card; four corner marks frame it, and on hover they grow along
@@ -249,6 +270,9 @@ a.project:active {
 .project:nth-child(1) { animation-delay: 60ms; }
 .project:nth-child(2) { animation-delay: 120ms; }
 .project:nth-child(3) { animation-delay: 180ms; }
+#blueprint .section-head { animation-delay: 180ms; }
+#blueprint .project:nth-child(1) { animation-delay: 240ms; }
+#blueprint .project:nth-child(2) { animation-delay: 300ms; }
 
 /* hover effects only where there is a real pointer, so taps don't leave them stuck */
 @media (hover: hover) and (pointer: fine) {
@@ -306,9 +330,22 @@ a.project:focus-visible {
 
 /* ---------- tablet ---------- */
 
+/* the sections stack: Blueprint goes under Projekti, two cards a row */
 @media (max-width: 1100px) {
+    .sections {
+        display: block;
+    }
+
+    .sections > section {
+        display: block;
+    }
+
+    #blueprint {
+        margin-top: var(--space-9);
+    }
+
     .project-list {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: var(--space-7);
     }
 }
@@ -316,7 +353,7 @@ a.project:focus-visible {
 /* ---------- mobile ---------- */
 
 @media (max-width: 720px) {
-    /* phones: the heading and the three cards fill one screen. The sheet
+    /* phones: the sections and their cards run down the screen. The sheet
        still roams (drag, pinch) until the lock button is pressed; locked, it
        eases back and the page only scrolls, if the screen is too short */
     .canvas.is-locked {
@@ -339,12 +376,13 @@ a.project:focus-visible {
         display: inline-flex;
     }
 
-    #projects {
-        display: flex;
-        flex-direction: column;
-        min-height: 100svh;
+    .sections {
         padding-top: calc(var(--header-height) + var(--space-2));
         padding-bottom: var(--footer-space, 120px);
+    }
+
+    #blueprint {
+        margin-top: var(--space-7);
     }
 
     .section-head {
@@ -352,9 +390,7 @@ a.project:focus-visible {
     }
 
     .project-list {
-        flex: 1;
         grid-template-columns: 1fr;
-        grid-template-rows: repeat(3, 1fr);
         gap: var(--space-4);
     }
 
@@ -378,7 +414,7 @@ a.project:focus-visible {
     }
 
     /* a slimmer footer leaves the cards more room */
-    #projects {
+    .sections {
         --footer-space: 88px;
     }
 
