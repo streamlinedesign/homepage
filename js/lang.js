@@ -1,6 +1,7 @@
 // HR / EN switch. Every translated text is here; the page marks them with
 // data-i18n (text), data-i18n-aria-label and data-i18n-content (attributes).
 // Project names stay the same in both languages, so they are not in here.
+// English is the default; the choice is remembered in localStorage.
 // \u00a0 is a non-breaking space: it keeps the last two words together (no widows).
 (() => {
     const TEXT = {
@@ -15,8 +16,8 @@
             projects: 'Projekti',
             menuDesc: 'Digitalni i fizički paketi brendiranja za kafiće, restorane i\u00a0klubove.',
             pressDesc: 'Dnevni agregat novosti i\u00a0igrice.',
-            paperDesc: 'CSS UI kit u\u00a0stilu nacrta, bez JavaScripta.',
-            boardDesc: 'Logička ploča izrađena na Blueprint\u00a0Paperu.',
+            paperDesc: 'CSS UI kit u stilu tehničkog nacrta, bez\u00a0JavaScripta.',
+            boardDesc: 'Beskrajna ploča na kojoj se logički dijelovi spajaju\u00a0žicama.',
             contact: 'Kontakt',
         },
         en: {
@@ -30,8 +31,8 @@
             projects: 'Projects',
             menuDesc: 'Digital and physical branding packages for cafés, restaurants and\u00a0clubs.',
             pressDesc: 'Daily news aggregator and\u00a0games.',
-            paperDesc: 'A blueprint-styled CSS UI kit, no JavaScript\u00a0needed.',
-            boardDesc: 'A logic board built on Blueprint\u00a0Paper.',
+            paperDesc: 'A CSS UI kit drawn like a technical drawing, no JavaScript\u00a0needed.',
+            boardDesc: 'An endless board where logic parts are wired\u00a0together.',
             contact: 'Contact',
         },
     };
@@ -54,5 +55,5 @@
 
     let saved = null;
     try { saved = localStorage.lang; } catch { }
-    set(TEXT[saved] ? saved : 'hr');
+    set(TEXT[saved] ? saved : 'en');
 })();
