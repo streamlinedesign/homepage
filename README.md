@@ -14,6 +14,7 @@ https://streamlinedesign.github.io/homepage/ from `main` by GitHub Pages.
 - `css/`: tokens, base styles, the suite layout, the Geist font face.
 - `js/`: endless sheet (`canvas.js`), HR/EN texts (`lang.js`), theme toggle.
 - `fonts/`: Geist woff2 files.
+- `img/pieces/`: the Eat the king piece set, copied from `fow-chess` `web/src/pieces/`.
 
 ## Open
 
