@@ -59,7 +59,7 @@
             <div class="project-list">
                 <!-- texts in both languages are in js/lang.js -->
                 <a class="project" href="https://streamlinedesign.github.io/demo/">
-                    <h4>Izrada cjenika</h4>
+                    <h4 data-i18n="menuName">Menu packages</h4>
                     <p data-i18n="menuDesc">Digital and physical branding packages for cafés, restaurants and&nbsp;clubs.</p>
                     <span class="version">v1.0.0</span>
                     <svg class="project-arrow" width="16" height="16" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M8.15 3.15a.5.5 0 0 1 .7 0l4 4a.5.5 0 0 1 0 .7l-4 4a.5.5 0 0 1-.7-.7L11.29 8H2.5a.5.5 0 0 1 0-1h8.79L8.15 3.85a.5.5 0 0 1 0-.7Z" fill="currentColor"/></svg>
@@ -67,16 +67,25 @@
 
                 <!-- not available yet: a div instead of a link; make it an <a> with an href when it launches -->
                 <div class="project is-quiet">
-                    <h4>Digitalni dnevni tisak</h4>
+                    <h4 data-i18n="pressName">Digital daily press</h4>
                     <p data-i18n="pressDesc">Daily news aggregator and&nbsp;games.</p>
                     <span class="version">v0.1.0</span>
                 </div>
 
                 <!-- no page yet: a div instead of a link -->
                 <div class="project is-quiet">
-                    <h4>Šah u magli rata</h4>
+                    <h4>Eat the king</h4>
+                    <p data-i18n="chessDesc">Chess in fog of war. You win by taking the&nbsp;king.</p>
                     <span class="version">v0.1.0</span>
                 </div>
+
+                <!-- the Eat the king piece set; the SVGs are copied from fow-chess web/src/pieces -->
+                <a class="project pieces-card" href="https://github.com/streamlinedesign/fow-chess">
+                    <h4 data-i18n="piecesName">Eat the king pieces</h4>
+                    <svg class="project-arrow" width="16" height="16" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M8.15 3.15a.5.5 0 0 1 .7 0l4 4a.5.5 0 0 1 0 .7l-4 4a.5.5 0 0 1-.7-.7L11.29 8H2.5a.5.5 0 0 1 0-1h8.79L8.15 3.85a.5.5 0 0 1 0-.7Z" fill="currentColor"/></svg>
+                    <div class="pieces" role="img" aria-label="King, queen, rook, bishop, knight and pawn, in white and black" data-i18n-aria-label="piecesAlt"><img src="img/pieces/wK.svg" alt="" width="40" height="40" draggable="false"><img src="img/pieces/wQ.svg" alt="" width="40" height="40" draggable="false"><img src="img/pieces/wR.svg" alt="" width="40" height="40" draggable="false"><img src="img/pieces/wB.svg" alt="" width="40" height="40" draggable="false"><img src="img/pieces/wN.svg" alt="" width="40" height="40" draggable="false"><img src="img/pieces/wP.svg" alt="" width="40" height="40" draggable="false"><img src="img/pieces/bK.svg" alt="" width="40" height="40" draggable="false"><img src="img/pieces/bQ.svg" alt="" width="40" height="40" draggable="false"><img src="img/pieces/bR.svg" alt="" width="40" height="40" draggable="false"><img src="img/pieces/bB.svg" alt="" width="40" height="40" draggable="false"><img src="img/pieces/bN.svg" alt="" width="40" height="40" draggable="false"><img src="img/pieces/bP.svg" alt="" width="40" height="40" draggable="false"></div>
+                    <p data-i18n="piecesDesc">The game's own piece set, drawn in paper and&nbsp;ink.</p>
+                </a>
             </div>
         </section>
 

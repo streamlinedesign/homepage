@@ -14,7 +14,8 @@
 
 - Adopt the Streamline design system (design-system@v0.2.0) in place of the blueprint-paper CDN link
 - Decide: workshop homepage (projects, workstation OS marked paused) with the menu business as one link
-- Link the fog-of-war chess and daily press cards once their pages are live
+- Link the Eat the king and daily press cards once their pages are live
+- Keep `img/pieces/` in step with `fow-chess` `web/src/pieces/` when the set changes
 
 ## Later
 
