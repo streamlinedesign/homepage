@@ -4,6 +4,12 @@ All notable changes, newest first. `make release` turns Unreleased into a versio
 
 ## [Unreleased]
 
+- One 3D object beside the title (three.js in `js/vendor/`, `js/hero3d.js`):
+  a faceted solid with drawn edges that changes between a king, a switch, a
+  winged pillar and books, one per project. Pointing at a project shows its
+  object, and dragging turns it all the way round. On a wide screen the
+  slogan moves to the left and the object stands on the right; on tablets
+  and phones it sits above the slogan. Not loaded with reduced motion.
 - Phones: the title block sits lower on the first screen, and the slogan
   always runs in three rows.
 - The slogan is now "Crafting tools, games and interfaces".

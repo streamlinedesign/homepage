@@ -16,10 +16,10 @@
 
     <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
     <!-- ?v= is VERSION: change it with every release so browsers do not pair a new page with old, cached styles or scripts -->
-    <link rel="stylesheet" href="css/site-font.css?v=0.3.4">
-    <link rel="stylesheet" href="css/tokens.css?v=0.3.4">
-    <link rel="stylesheet" href="css/base.css?v=0.3.4">
-    <link rel="stylesheet" href="css/home.css?v=0.3.4">
+    <link rel="stylesheet" href="css/site-font.css?v=0.4.0">
+    <link rel="stylesheet" href="css/tokens.css?v=0.4.0">
+    <link rel="stylesheet" href="css/base.css?v=0.4.0">
+    <link rel="stylesheet" href="css/home.css?v=0.4.0">
 </head>
 
 <body>
@@ -120,9 +120,18 @@
         </div>
     </footer>
 
-    <script src="js/theme.js?v=0.3.4"></script>
-    <script src="js/reveal.js?v=0.3.4"></script>
-    <script src="js/lang.js?v=0.3.4"></script>
+    <script src="js/theme.js?v=0.4.0"></script>
+    <script src="js/reveal.js?v=0.4.0"></script>
+    <script src="js/lang.js?v=0.4.0"></script>
+    <!-- the title's 3D object: fetched only where motion is welcome, after everything else -->
+    <script>
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            const s = document.createElement('script');
+            s.type = 'module';
+            s.src = 'js/hero3d.js?v=0.4.0';
+            document.body.append(s);
+        }
+    </script>
     <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 

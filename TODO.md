@@ -20,9 +20,11 @@
 
 ## Later
 
+- three.js is 690 KB for one object; a smaller build or hand-written WebGL would cut that
 - A smoke test (HTML validity, links resolve) so `make test` does something
 
 ## Done
 
+- 0.4.0: the title's 3D object; phones get the title lower and in three rows
 - 0.3.0: overview homepage (slogan, a section per project), old page in `archive/2026-11/`
 - 0.1.0: the homepage as it stands
