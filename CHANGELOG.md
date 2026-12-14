@@ -4,6 +4,11 @@ All notable changes, newest first. `make release` turns Unreleased into a versio
 
 ## [Unreleased]
 
+- Wide screens: the page uses nearly the whole window instead of stopping at
+  1440px, and the title follows the projects' grid: the slogan fills the
+  left pair of columns and the 3D object is centred over the right pair.
+- The Blueprint switch in the 3D object flips on every click or tap (or
+  Enter) instead of on a timer.
 - One 3D object beside the title (three.js in `js/vendor/`, `js/hero3d.js`):
   a faceted solid with drawn edges that changes between a king, a switch, a
   winged pillar and books, one per project. Pointing at a project shows its

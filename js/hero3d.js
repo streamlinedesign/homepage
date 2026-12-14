@@ -2,7 +2,7 @@
 // drawn edges that turns slowly, leans toward the pointer and can be dragged
 // round in any direction. It changes every
 // few seconds between the four projects, after their logos: a toppled king
-// (Eat the king), a switch (Blueprint CSS), a winged pillar (Hermes) and books
+// (Eat the king), a switch that flips when clicked (Blueprint CSS), a winged pillar (Hermes) and books
 // on a shelf (Triton). Pointing at a project shows that project's object.
 // Not loaded at all with reduced motion; the page is complete without it.
 import * as THREE from './vendor/three.module.min.js';
@@ -62,7 +62,7 @@ function make(name, fit, build) {
     const root = new THREE.Group(), pose = new THREE.Group();
     root.add(pose);
     scene.add(root);
-    const o = { name, fit, root, pose, shown: 0, turn: () => {} };
+    const o = { name, fit, root, pose, shown: 0, turn: () => {}, click: () => {} };
     build(pose, o);
     return o;
 }
@@ -81,7 +81,7 @@ const OBJECTS = [
         at(solid(roll, box(.4, .12, .12)), 0, 1.06);
         o.turn = t => { roll.rotation.y = t * .45; };
     }),
-    // Blueprint CSS: a switch, hollow track and filled thumb; the thumb crosses over every few seconds
+    // Blueprint CSS: a switch, hollow track and filled thumb
     make('bp', .86, (g, o) => {
         const frame = new THREE.Shape();
         frame.moveTo(-1.05, -.55); frame.lineTo(1.05, -.55); frame.lineTo(1.05, .55); frame.lineTo(-1.05, .55); frame.closePath();
@@ -90,8 +90,12 @@ const OBJECTS = [
         frame.holes.push(hole);
         at(solid(g, new THREE.ExtrudeGeometry(frame, { depth: .42, bevelEnabled: false })), 0, 0, -.21);
         const thumb = solid(g, box(.56, .56, .6), fill);
+        // every click or tap on it flips the switch; it starts on, as in the logo
+        let on = true, flipped = -1;
+        thumb.position.x = .5;
+        o.click = t => { on = !on; flipped = t; };
         o.turn = t => {
-            const on = Math.floor(t / 3.2) % 2, k = Math.min(1, (t % 3.2) / .4);
+            const k = Math.min(1, (t - flipped) / .3);
             thumb.position.x = (on ? .5 : -.5) * (2 * (1 - Math.pow(1 - k, 3)) - 1);  // from the other side to this one
         };
     }),
@@ -125,7 +129,7 @@ const OBJECTS = [
     }),
 ];
 
-// ---------- where it sits: right of the slogan on a wide screen, above it otherwise ----------
+// ---------- where it sits: over the right pair of projects on a wide screen, above the slogan otherwise ----------
 
 let unit = 1, size = 1;
 const home = new THREE.Vector3();
@@ -142,10 +146,14 @@ function layout() {
     const text = document.querySelector('.hero-inner').getBoundingClientRect();
     let x, y, half;  // the object's centre and half its height, px from the hero's top left
     if (w >= 1200) {
-        const room = box.right - text.right;
-        half = Math.min(h * .27, room * .3, 190);
-        x = text.right - box.left + room * .5;
-        y = (text.top + text.bottom) / 2 - box.top;
+        // wide screens: the title follows the projects' grid. The slogan fills the left pair of
+        // columns (css/home.css); the object is centred over the right pair, Hermes and Triton,
+        // level with the middle of the slogan's two rows
+        const pair = [...document.querySelectorAll('.projects > .work')].slice(-2).map(el => el.getBoundingClientRect());
+        const left = pair[0].left, right = pair[1].right;
+        half = Math.min((right - left) * .2, h * .27, 220);  // the longest shape, the king, is about 2.7 halves wide
+        x = (left + right) / 2 - box.left;
+        y = (title.top + title.bottom) / 2 - box.top;
     } else {
         const head = document.querySelector('.site-header').getBoundingClientRect().bottom - box.top;
         const room = title.top - box.top - head;
@@ -210,7 +218,7 @@ const twist = (ax, ay) => {
 let drag = null;
 grab.addEventListener('pointerdown', e => {
     if (e.button) return;
-    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), touch: e.pointerType === 'touch' };
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), touch: e.pointerType === 'touch', moved: 0 };
     grab.setPointerCapture(e.pointerId);
     grab.classList.add('is-dragging');
     spin.x = spin.y = 0;
@@ -219,6 +227,7 @@ grab.addEventListener('pointermove', e => {
     if (!drag || e.pointerId !== drag.id) return;
     const now = performance.now(), dt = Math.max(now - drag.t, 1) / 1000;
     const ay = (e.clientX - drag.x) * .012, ax = drag.touch ? 0 : (e.clientY - drag.y) * .012;
+    drag.moved += Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y);
     twist(ax, ay);
     spin.x = ax / dt; spin.y = ay / dt;
     drag.x = e.clientX; drag.y = e.clientY; drag.t = now;
@@ -226,6 +235,8 @@ grab.addEventListener('pointermove', e => {
 const drop = e => {
     if (!drag || e.pointerId !== drag.id) return;
     if (performance.now() - drag.t > 80) spin.x = spin.y = 0;  // a pause before letting go means no coasting
+    // a press that did not move is a click on the object itself (the switch flips)
+    if (e.type === 'pointerup' && drag.moved < 6) { spin.x = spin.y = 0; OBJECTS[current].click(performance.now() / 1000); }
     drag = null;
     since = performance.now() / 1000;                           // the turn at changing shape starts again
     grab.classList.remove('is-dragging');
@@ -234,6 +245,12 @@ grab.addEventListener('pointerup', drop);
 grab.addEventListener('pointercancel', drop);
 // with the keyboard: arrows turn it
 grab.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        OBJECTS[current].click(performance.now() / 1000);
+        since = performance.now() / 1000;
+        return;
+    }
     const k = { ArrowLeft: [0, -.3], ArrowRight: [0, .3], ArrowUp: [-.3, 0], ArrowDown: [.3, 0] }[e.key];
     if (!k) return;
     e.preventDefault();
@@ -282,6 +299,7 @@ new IntersectionObserver(([e]) => { visible = e.isIntersecting; wake(); }).obser
 document.addEventListener('visibilitychange', wake);
 
 new ResizeObserver(layout).observe(hero);
+addEventListener('resize', layout);
 document.fonts?.ready.then(layout);
 layout();
 theme();
