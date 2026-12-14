@@ -10,7 +10,7 @@
         hr: {
             language: 'Jezik',
             theme: 'Promijeni temu',
-            chessDesc: 'Šah u magli rata. Pobijedi tako da pojedeš\u00a0kralja.',
+            chessDesc: 'Uhvati kralja u magli\u00a0rata.',
             blueprintDesc: 'CSS UI kit u stilu tehničkog nacrta, bez\u00a0JavaScripta.',
             contact: 'Kontakt',
         },
@@ -18,16 +18,16 @@
             meta: 'Streamline: building opinionated tools, games and interfaces.',
             language: 'Language',
             theme: 'Toggle theme',
-            // drafts: everything from here to `contact`, the slogan aside
+            // the intro line is still a draft; chessDesc is the game's own tagline (fow-chess web/src/i18n)
             slogan: 'Building opinionated tools, games and interfaces',
             intro: 'An overview of Streamline and what we are building.',
-            cta: 'See what we are building',
+            cta: 'Our projects',
             etkLogoAlt: 'Eat the king logo: a king lying on its side',
             piecesAlt: 'King, queen, rook, bishop, knight and pawn, in white and black',
             bpLogoAlt: 'Blueprint CSS logo: a switch drawn on blueprint paper',
-            tritonDesc: 'A file manager.',
-            hermesDesc: 'A Rust UI library for Daedalus\u00a0OS.',
-            chessDesc: 'Chess in the fog of war. Win by taking the\u00a0king.',
+            tritonDesc: 'A file manager built with\u00a0Hermes.',
+            hermesDesc: 'A Rust UI\u00a0library.',
+            chessDesc: 'Capture the king in the fog of\u00a0war.',
             blueprintDesc: 'A CSS UI kit drawn like a technical drawing, no JavaScript\u00a0needed.',
             contact: 'Contact',
         },
@@ -38,9 +38,14 @@
     function set(lang) {
         const t = { ...TEXT.en, ...TEXT[lang] };
         document.documentElement.lang = lang;
-        document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t[el.dataset.i18n]; });
-        document.querySelectorAll('[data-i18n-aria-label]').forEach(el => el.setAttribute('aria-label', t[el.dataset.i18nAriaLabel]));
-        document.querySelectorAll('[data-i18n-content]').forEach(el => el.setAttribute('content', t[el.dataset.i18nContent]));
+        // a key this file does not know leaves the text written in index.html as it is
+        const each = (attr, put) => document.querySelectorAll(`[${attr}]`).forEach(el => {
+            const text = t[el.getAttribute(attr)];
+            if (text !== undefined) put(el, text);
+        });
+        each('data-i18n', (el, text) => { el.textContent = text; });
+        each('data-i18n-aria-label', (el, text) => el.setAttribute('aria-label', text));
+        each('data-i18n-content', (el, text) => el.setAttribute('content', text));
         radios.forEach(r => { r.checked = r.value === lang; });
     }
 

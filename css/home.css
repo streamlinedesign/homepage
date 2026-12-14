@@ -193,13 +193,12 @@ a.work:focus-visible {
     overflow: visible;
 }
 
-/* Eat the king: the set stands on its line */
+/* Eat the king: the piece set, no line under it */
 .pieces {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 44px));
     justify-content: space-between;
     row-gap: var(--space-1);
-    border-bottom: 1px solid var(--line);
 }
 
 .pieces img {
@@ -311,7 +310,7 @@ a.work:focus-visible {
         margin-top: var(--space-2);
     }
 
-    /* the piece set ends flush on its line, so the next project stands a little further off */
+    /* a little more room after the piece set */
     .etk + .work {
         margin-top: var(--space-5);
     }

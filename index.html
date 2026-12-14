@@ -15,10 +15,11 @@
     </script>
 
     <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="css/site-font.css">
-    <link rel="stylesheet" href="css/tokens.css">
-    <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/home.css">
+    <!-- ?v= is VERSION: change it with every release so browsers do not pair a new page with old, cached styles or scripts -->
+    <link rel="stylesheet" href="css/site-font.css?v=0.3.1">
+    <link rel="stylesheet" href="css/tokens.css?v=0.3.1">
+    <link rel="stylesheet" href="css/base.css?v=0.3.1">
+    <link rel="stylesheet" href="css/home.css?v=0.3.1">
 </head>
 
 <body>
@@ -44,7 +45,7 @@
             <div class="hero-inner">
                 <h1 data-i18n="slogan">Building opinionated tools, games and interfaces</h1>
                 <p data-i18n="intro">An overview of Streamline and what we are building.</p>
-                <a class="btn btn-primary" href="#eat-the-king" data-i18n="cta">See what we are building</a>
+                <a class="btn btn-primary" href="#eat-the-king" data-i18n="cta">Our projects</a>
             </div>
         </section>
 
@@ -59,7 +60,7 @@
                 <svg class="logo" viewBox="2 0 92 92" role="img" aria-label="Eat the king logo: a king lying on its side" data-i18n-aria-label="etkLogoAlt"><g transform="rotate(-90 48 48)"><g fill="var(--fg)" stroke="var(--fg)" stroke-width="7" stroke-linejoin="round"><rect x="22" y="78" width="56" height="10" rx="2.5"/><path d="M32 78 C37 66 41 58 42 50 H58 C59 58 63 66 68 78 Z"/><rect x="35" y="44" width="30" height="7" rx="2"/><path d="M33 45 L29 29 C36 24 64 24 71 29 L67 45 Z"/><path d="M46.75 27 V20 H40.5 V14 H46.75 V8 H53.25 V14 H59.5 V20 H53.25 V27 Z"/></g><g fill="var(--bg)"><rect x="22" y="78" width="56" height="10" rx="2.5"/><path d="M32 78 C37 66 41 58 42 50 H58 C59 58 63 66 68 78 Z"/><rect x="35" y="44" width="30" height="7" rx="2"/><path d="M33 45 L29 29 C36 24 64 24 71 29 L67 45 Z"/><path d="M46.75 27 V20 H40.5 V14 H46.75 V8 H53.25 V14 H59.5 V20 H53.25 V27 Z"/></g><g fill="none" stroke="var(--fg)" stroke-width="2.75" stroke-linecap="round"><path d="M22 78 H78"/><path d="M35 51 H65"/><path d="M33 45 H67"/><path d="M34 32.5 C41 29.5 59 29.5 66 32.5"/></g></g></svg>
                 <div>
                     <h2>Eat the king</h2>
-                    <p data-i18n="chessDesc">Chess in the fog of war. Win by taking the&nbsp;king.</p>
+                    <p data-i18n="chessDesc">Capture the king in the fog of&nbsp;war.</p>
                 </div>
                 <svg class="go" width="20" height="20" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M8.15 3.15a.5.5 0 0 1 .7 0l4 4a.5.5 0 0 1 0 .7l-4 4a.5.5 0 0 1-.7-.7L11.29 8H2.5a.5.5 0 0 1 0-1h8.79L8.15 3.85a.5.5 0 0 1 0-.7Z" fill="currentColor"/></svg>
             </div>
@@ -85,7 +86,7 @@
                 <img class="logo logo-dae" src="img/logos/hermes.svg" alt="" width="72" height="72">
                 <div>
                     <h2>Hermes</h2>
-                    <p data-i18n="hermesDesc">A Rust UI library for Daedalus&nbsp;OS.</p>
+                    <p data-i18n="hermesDesc">A Rust UI&nbsp;library.</p>
                 </div>
                 <svg class="go" width="20" height="20" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M8.15 3.15a.5.5 0 0 1 .7 0l4 4a.5.5 0 0 1 0 .7l-4 4a.5.5 0 0 1-.7-.7L11.29 8H2.5a.5.5 0 0 1 0-1h8.79L8.15 3.85a.5.5 0 0 1 0-.7Z" fill="currentColor"/></svg>
             </div>
@@ -98,7 +99,7 @@
                 <img class="logo logo-dae" src="img/logos/triton.svg" alt="" width="72" height="72">
                 <div>
                     <h2>Triton</h2>
-                    <p data-i18n="tritonDesc">A file manager.</p>
+                    <p data-i18n="tritonDesc">A file manager built with&nbsp;Hermes.</p>
                 </div>
                 <svg class="go" width="20" height="20" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M8.15 3.15a.5.5 0 0 1 .7 0l4 4a.5.5 0 0 1 0 .7l-4 4a.5.5 0 0 1-.7-.7L11.29 8H2.5a.5.5 0 0 1 0-1h8.79L8.15 3.85a.5.5 0 0 1 0-.7Z" fill="currentColor"/></svg>
             </div>
@@ -116,9 +117,9 @@
         </div>
     </footer>
 
-    <script src="js/theme.js"></script>
-    <script src="js/reveal.js"></script>
-    <script src="js/lang.js"></script>
+    <script src="js/theme.js?v=0.3.1"></script>
+    <script src="js/reveal.js?v=0.3.1"></script>
+    <script src="js/lang.js?v=0.3.1"></script>
     <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 

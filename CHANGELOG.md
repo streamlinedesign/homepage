@@ -4,6 +4,13 @@ All notable changes, newest first. `make release` turns Unreleased into a versio
 
 ## [Unreleased]
 
+- Fix the page showing no text for returning visitors: their browser paired
+  the new page with its cached copy of the old `js/lang.js`, which blanked
+  every text it did not know. Styles and scripts now carry the version in
+  their address, and an unknown text key leaves the page's own text alone.
+- Texts: the button says "Our projects"; Eat the king uses the game's tagline;
+  Hermes no longer mentions Daedalus OS; Triton says it is built with Hermes.
+  No line under the Eat the king pieces.
 - The homepage is now an overview of Streamline, one page that scrolls instead
   of the endless sheet: a centred slogan ("Building opinionated tools, games
   and interfaces") with a button, then Eat the king, Blueprint CSS, Hermes
