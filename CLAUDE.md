@@ -136,6 +136,9 @@ step, no tests, no database.
   big link.
 - The Hermes and Triton logos come from the Daedalus design system artifact.
   Their links are stand-ins (`#hermes`, `#triton`) until they have pages.
+- The `?v=` on the css and js addresses in `index.html` is `VERSION`; change
+  it whenever one of those files changes, or returning visitors get the new
+  page with old cached files.
 - The language switch is hidden (English only for now); texts are in
   `js/lang.js` and the owner writes them.
 - `archive/2026-11/` is the page before the rework; leave it as it is.
