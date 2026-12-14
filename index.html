@@ -16,10 +16,10 @@
 
     <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
     <!-- ?v= is VERSION: change it with every release so browsers do not pair a new page with old, cached styles or scripts -->
-    <link rel="stylesheet" href="css/site-font.css?v=0.3.1">
-    <link rel="stylesheet" href="css/tokens.css?v=0.3.1">
-    <link rel="stylesheet" href="css/base.css?v=0.3.1">
-    <link rel="stylesheet" href="css/home.css?v=0.3.1">
+    <link rel="stylesheet" href="css/site-font.css?v=0.3.2">
+    <link rel="stylesheet" href="css/tokens.css?v=0.3.2">
+    <link rel="stylesheet" href="css/base.css?v=0.3.2">
+    <link rel="stylesheet" href="css/home.css?v=0.3.2">
 </head>
 
 <body>
@@ -45,12 +45,13 @@
             <div class="hero-inner">
                 <h1 data-i18n="slogan">Building opinionated tools, games and interfaces</h1>
                 <p data-i18n="intro">An overview of Streamline and what we are building.</p>
-                <a class="btn btn-primary" href="#eat-the-king" data-i18n="cta">Our projects</a>
+                <!-- goes to the group, not to the first project: jumping to a link focuses it, and its focus ring then shows as a frame round Eat the king -->
+                <a class="btn btn-primary" href="#projects" data-i18n="cta">Our projects</a>
             </div>
         </section>
 
         <!-- two pairs: Eat the king and Blueprint CSS, then Hermes and Triton. One row on a wide screen, two by two on a tablet, one column on a phone -->
-        <div class="projects container">
+        <div class="projects container" id="projects">
         <!-- each project: its logo, name, line and way in, then a thin rule (css/home.css) -->
 
         <!-- the logo is fow-chess web/public/favicon.svg; the piece SVGs are copied from fow-chess web/src/pieces -->
@@ -90,6 +91,7 @@
                 </div>
                 <svg class="go" width="20" height="20" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M8.15 3.15a.5.5 0 0 1 .7 0l4 4a.5.5 0 0 1 0 .7l-4 4a.5.5 0 0 1-.7-.7L11.29 8H2.5a.5.5 0 0 1 0-1h8.79L8.15 3.85a.5.5 0 0 1 0-.7Z" fill="currentColor"/></svg>
             </div>
+            <span class="stamp" data-i18n="inDev">In development</span>
             <svg class="rule" height="20" aria-hidden="true"><defs><pattern id="rule-hermes" width="64" height="20" patternUnits="userSpaceOnUse"><path d="M0 10 Q16 0 32 10 T64 10" fill="none" stroke="currentColor" stroke-width="1"/></pattern></defs><rect width="100%" height="20" fill="url(#rule-hermes)"/></svg>
         </a>
 
@@ -103,6 +105,7 @@
                 </div>
                 <svg class="go" width="20" height="20" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M8.15 3.15a.5.5 0 0 1 .7 0l4 4a.5.5 0 0 1 0 .7l-4 4a.5.5 0 0 1-.7-.7L11.29 8H2.5a.5.5 0 0 1 0-1h8.79L8.15 3.85a.5.5 0 0 1 0-.7Z" fill="currentColor"/></svg>
             </div>
+            <span class="stamp" data-i18n="inDev">In development</span>
             <svg class="rule" height="28" aria-hidden="true"><defs><pattern id="rule-triton" width="64" height="28" patternUnits="userSpaceOnUse"><path d="M0 6 Q16 2 32 6 T64 6" fill="none" stroke="currentColor" stroke-width="1"/><path d="M0 14 Q16 10 32 14 T64 14" fill="none" stroke="currentColor" stroke-width="1"/><path d="M0 22 Q16 18 32 22 T64 22" fill="none" stroke="currentColor" stroke-width="1"/></pattern></defs><rect width="100%" height="28" fill="url(#rule-triton)"/></svg>
         </a>
         </div>
@@ -117,9 +120,9 @@
         </div>
     </footer>
 
-    <script src="js/theme.js?v=0.3.1"></script>
-    <script src="js/reveal.js?v=0.3.1"></script>
-    <script src="js/lang.js?v=0.3.1"></script>
+    <script src="js/theme.js?v=0.3.2"></script>
+    <script src="js/reveal.js?v=0.3.2"></script>
+    <script src="js/lang.js?v=0.3.2"></script>
     <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 

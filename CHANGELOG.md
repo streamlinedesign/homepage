@@ -4,6 +4,10 @@ All notable changes, newest first. `make release` turns Unreleased into a versio
 
 ## [Unreleased]
 
+- Hermes and Triton carry an "In development" stamp: a single frame in
+  the violet of their logos.
+- The "Our projects" button jumps to the group of projects, not to the Eat
+  the king link, so that link no longer shows its focus ring as a frame.
 - Fix the page showing no text for returning visitors: their browser paired
   the new page with its cached copy of the old `js/lang.js`, which blanked
   every text it did not know. Styles and scripts now carry the version in

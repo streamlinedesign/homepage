@@ -93,6 +93,10 @@
     margin-top: auto;
 }
 
+.work > .stamp + .rule {
+    margin-top: 0;
+}
+
 /* wide screens: the four side by side, a wider gap between the two pairs,
    and the whole page on one screen when the screen is tall enough */
 .projects {
@@ -157,6 +161,24 @@ main {
     font-size: var(--text-md);
     line-height: var(--line-height);
     text-wrap: pretty;
+}
+
+/* the stamp on a project that is not out yet: a flat single frame in the
+   violet of the Hermes and Triton logos. On a wide screen it stands just above the
+   project's rule; on tablets and phones it is pinned beside the arrow */
+.stamp {
+    --violet: #8a6cf0;
+    align-self: flex-start;
+    margin-top: auto;
+    margin-bottom: var(--space-4);
+    padding: 5px 10px 4px;
+    border: 1.5px solid var(--violet);
+    border-radius: 3px;
+    color: var(--violet);
+    font-size: var(--text-xs);
+    line-height: 1;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
 }
 
 /* a project with a page is one big link: the arrow at the end says so */
@@ -258,6 +280,22 @@ a.work:focus-visible {
     .pieces {
         grid-template-columns: repeat(12, minmax(0, 40px));
     }
+
+    /* the stamp is pinned beside the arrow, level with the name */
+    .work {
+        position: relative;
+    }
+
+    .stamp {
+        position: absolute;
+        top: 6px;
+        right: 44px;
+        margin: 0;
+    }
+
+    .work > .stamp + .rule {
+        margin-top: auto;
+    }
 }
 
 /* ---------- phones ---------- */
@@ -310,13 +348,22 @@ a.work:focus-visible {
         margin-top: var(--space-2);
     }
 
+    /* smaller, so it clears the name on a narrow phone */
+    .stamp {
+        top: calc(var(--space-7) + 9px);  /* under the project's top padding */
+        right: 36px;
+        padding: 4px 7px 3px;
+        font-size: 11px;
+    }
+
     /* a little more room after the piece set */
     .etk + .work {
         margin-top: var(--space-5);
     }
 
     .work > .rule,
-    .work > .pieces {
+    .work > .pieces,
+    .work > .stamp + .rule {
         margin-top: var(--space-6);
     }
 

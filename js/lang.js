@@ -12,6 +12,7 @@
             theme: 'Promijeni temu',
             chessDesc: 'Uhvati kralja u magli\u00a0rata.',
             blueprintDesc: 'CSS UI kit u stilu tehničkog nacrta, bez\u00a0JavaScripta.',
+            inDev: 'U razvoju',
             contact: 'Kontakt',
         },
         en: {
@@ -26,6 +27,7 @@
             piecesAlt: 'King, queen, rook, bishop, knight and pawn, in white and black',
             bpLogoAlt: 'Blueprint CSS logo: a switch drawn on blueprint paper',
             tritonDesc: 'A file manager built with\u00a0Hermes.',
+            inDev: 'In development',
             hermesDesc: 'A Rust UI\u00a0library.',
             chessDesc: 'Capture the king in the fog of\u00a0war.',
             blueprintDesc: 'A CSS UI kit drawn like a technical drawing, no JavaScript\u00a0needed.',
