@@ -1,6 +1,7 @@
 # homepage
 
-The Streamline homepage: one static page listing the projects, published at
+The Streamline homepage: one static page with the slogan and an overview of
+what Streamline is building, published at
 https://streamlinedesign.github.io/homepage/ from `main` by GitHub Pages.
 
 ## Run
@@ -10,11 +11,17 @@ https://streamlinedesign.github.io/homepage/ from `main` by GitHub Pages.
 
 ## Layout
 
-- `index.html`: the page. Project cards and their version badges are edited here.
-- `css/`: tokens, base styles, the suite layout, the Geist font face.
-- `js/`: endless sheet (`canvas.js`), HR/EN texts (`lang.js`), theme toggle.
+- `index.html`: the page: the intro, then one section per project (Eat the
+  king, Blueprint CSS, Hermes, Triton), each with its logo and a thin rule.
+- `css/`: tokens, base styles, the Geist font face, and `home.css` with the
+  layout and each project's line colour (at the top of the file).
+- `js/`: every text in EN and HR (`lang.js`), theme toggle, and `reveal.js`,
+  which lets things drift in as they scroll into view. The language switch is
+  `hidden` in `index.html` for now.
 - `fonts/`: Geist woff2 files.
+- `img/logos/`: the Hermes and Triton logos, from the Daedalus design system (Logos).
 - `img/pieces/`: the Eat the king piece set, copied from `fow-chess` `web/src/pieces/`.
+- `archive/2026-11/`: the homepage as it was before the rework, self-contained.
 
 ## Open
 

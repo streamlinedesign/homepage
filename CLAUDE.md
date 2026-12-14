@@ -126,9 +126,16 @@ step, no tests, no database.
 
 - Port 4140 (`make dev` serves the repo root with `npx serve`).
 - Deploy is GitHub Pages from `main`; `make deploy` is not used.
-- The page is an endless draggable sheet (`js/canvas.js`), bilingual HR/EN
-  (`js/lang.js`) with a light/dark toggle (`js/theme.js`).
-- Version badges on the project cards are typed by hand in `index.html` and
-  do not track real tags; fixing that is on `TODO.md`.
-- Open question: is this a workshop homepage (projects, with workstation OS
-  marked paused) with the menu business as one link? See `TODO.md`.
+- The page scrolls on one plain ground, dark by default (the light/dark toggle
+  in `js/theme.js` still works): an intro, then a section per project in two
+  pairs: Eat the king and Blueprint CSS, Hermes and Triton. Four in a row on
+  a wide screen (the whole page fits one screen from about 1440 by 900), two
+  by two on a tablet, one column on a phone. Each is its logo, name and one
+  line, with a thin rule under it in the text colour. No gradients,
+  patterns, tags, versions or buttons in the sections; each section is one
+  big link.
+- The Hermes and Triton logos come from the Daedalus design system artifact.
+  Their links are stand-ins (`#hermes`, `#triton`) until they have pages.
+- The language switch is hidden (English only for now); texts are in
+  `js/lang.js` and the owner writes them.
+- `archive/2026-11/` is the page before the rework; leave it as it is.
