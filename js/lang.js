@@ -1,46 +1,34 @@
 // HR / EN switch. Every translated text is here; the page marks them with
 // data-i18n (text), data-i18n-aria-label and data-i18n-content (attributes).
-// Names that are the same in both languages (Eat the king, Blueprint) are not in here.
-// English is the default; the choice is remembered in localStorage.
+// Names that are the same in both languages (Eat the king, Hermes, Triton, Blueprint CSS) are not in here.
+// The page is English only for now: the switch in index.html is `hidden`, and
+// while it is, English is used whatever was chosen before. A text with no
+// Croatian version yet falls back to English.
 // \u00a0 is a non-breaking space: it keeps the last two words together (no widows).
 (() => {
     const TEXT = {
         hr: {
-            meta: 'Streamline: skup digitalnih alata za lokalne biznise i medije.',
             language: 'Jezik',
-            zoom: 'Zumiranje',
-            zoomOut: 'Umanji',
-            zoomIn: 'Uvećaj',
             theme: 'Promijeni temu',
-            lock: 'Zaključaj prikaz',
-            projects: 'Projekti',
-            menuName: 'Izrada cjenika',
-            menuDesc: 'Digitalni i fizički paketi brendiranja za kafiće, restorane i\u00a0klubove.',
-            pressName: 'Digitalni dnevni tisak',
-            pressDesc: 'Dnevni agregat novosti i\u00a0igrice.',
             chessDesc: 'Šah u magli rata. Pobijedi tako da pojedeš\u00a0kralja.',
-            piecesAlt: 'Kralj, kraljica, top, lovac, skakač i pješak, bijeli i crni',
-            paperDesc: 'CSS UI kit u stilu tehničkog nacrta, bez\u00a0JavaScripta.',
-            boardDesc: 'Beskrajna ploča na kojoj se logički dijelovi spajaju\u00a0žicama.',
+            blueprintDesc: 'CSS UI kit u stilu tehničkog nacrta, bez\u00a0JavaScripta.',
             contact: 'Kontakt',
         },
         en: {
-            meta: 'Streamline: a suite of digital tools for local businesses and media.',
+            meta: 'Streamline: building opinionated tools, games and interfaces.',
             language: 'Language',
-            zoom: 'Zoom',
-            zoomOut: 'Zoom out',
-            zoomIn: 'Zoom in',
             theme: 'Toggle theme',
-            lock: 'Lock the view',
-            projects: 'Projects',
-            menuName: 'Menu packages',
-            menuDesc: 'Digital and physical branding packages for cafés, restaurants and\u00a0clubs.',
-            pressName: 'Digital daily press',
-            pressDesc: 'Daily news aggregator and\u00a0games.',
-            chessDesc: 'Chess in the fog of war. Win by taking the\u00a0king.',
+            // drafts: everything from here to `contact`, the slogan aside
+            slogan: 'Building opinionated tools, games and interfaces',
+            intro: 'An overview of Streamline and what we are building.',
+            cta: 'See what we are building',
+            etkLogoAlt: 'Eat the king logo: a king lying on its side',
             piecesAlt: 'King, queen, rook, bishop, knight and pawn, in white and black',
-            paperDesc: 'A CSS UI kit drawn like a technical drawing, no JavaScript\u00a0needed.',
-            boardDesc: 'An endless board where logic parts are wired\u00a0together.',
+            bpLogoAlt: 'Blueprint CSS logo: a switch drawn on blueprint paper',
+            tritonDesc: 'A file manager.',
+            hermesDesc: 'A Rust UI library for Daedalus\u00a0OS.',
+            chessDesc: 'Chess in the fog of war. Win by taking the\u00a0king.',
+            blueprintDesc: 'A CSS UI kit drawn like a technical drawing, no JavaScript\u00a0needed.',
             contact: 'Contact',
         },
     };
@@ -48,7 +36,7 @@
     const radios = document.querySelectorAll('input[name="lang"]');
 
     function set(lang) {
-        const t = TEXT[lang] || TEXT.en;
+        const t = { ...TEXT.en, ...TEXT[lang] };
         document.documentElement.lang = lang;
         document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t[el.dataset.i18n]; });
         document.querySelectorAll('[data-i18n-aria-label]').forEach(el => el.setAttribute('aria-label', t[el.dataset.i18nAriaLabel]));
@@ -61,7 +49,8 @@
         try { localStorage.lang = r.value; } catch { }
     }));
 
+    const hidden = document.querySelector('.lang')?.hidden;
     let saved = null;
     try { saved = localStorage.lang; } catch { }
-    set(TEXT[saved] ? saved : 'en');
+    set(!hidden && TEXT[saved] ? saved : 'en');
 })();

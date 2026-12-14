@@ -4,6 +4,19 @@ All notable changes, newest first. `make release` turns Unreleased into a versio
 
 ## [Unreleased]
 
+- The homepage is now an overview of Streamline, one page that scrolls instead
+  of the endless sheet: a centred slogan ("Building opinionated tools, games
+  and interfaces") with a button, then Eat the king, Blueprint CSS, Hermes
+  and Triton (side by side on a wide screen, two by two on a tablet), each with its logo, a line and a thin rule under it.
+  One plain ground, dark unless the visitor switches it. Each section is
+  one big link; Hermes and Triton have stand-in links for now. The Hermes and Triton logos are from the
+  Daedalus design system.
+- The zoom and lock controls are gone with the sheet (`js/canvas.js`,
+  `css/suite.css`); `css/home.css` and `js/reveal.js` replace them.
+- The HR/EN switch is hidden while the page is English only; the texts and the
+  switch stay in `js/lang.js` and `index.html`.
+- The page as it was is kept in `archive/2026-11/`, complete with its own
+  styles, scripts, fonts and pictures.
 - The fog of war chess card is now "Eat the king": its line, the game's piece
   set (SVGs from `fow-chess`), its version tag, and a link to the repo until
   the game has a public page.

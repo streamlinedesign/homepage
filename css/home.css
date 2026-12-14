@@ -1,0 +1,327 @@
+/* =========================================================
+   Homepage: one page that scrolls, on one ground. The intro, then a
+   section per project with a thin rule under it, straight or wavy, in
+   the text colour. The page is dark unless the visitor
+   switches it (the inline script in index.html).
+   Values come from tokens.css.
+   ========================================================= */
+
+/* the header sits on the intro and scrolls away with it */
+.site-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    max-width: none;
+    padding-left: max(var(--gutter), calc((100% - var(--max-width)) / 2 + var(--gutter)));
+    padding-right: max(var(--gutter), calc((100% - var(--max-width)) / 2 + var(--gutter)));
+}
+
+#theme {
+    width: 32px;
+    height: 32px;
+    margin-right: -7px;  /* the icon, not its hover box, lines up with the page edge */
+}
+
+#theme svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* ---------- intro ---------- */
+
+.hero {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    padding: calc(var(--header-height) + var(--space-4)) var(--gutter) var(--space-7);
+    text-align: center;
+}
+
+.hero-inner {
+    display: grid;
+    justify-items: center;
+    animation: enter var(--duration-enter) var(--ease) backwards;
+}
+
+.hero h1 {
+    max-width: 14ch;
+    font-size: clamp(38px, min(5.6vw, 8.4svh), 84px);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+}
+
+.hero p {
+    max-width: 44ch;
+    margin-top: var(--space-5);
+    color: var(--accent);
+    font-size: var(--text-lg);
+    line-height: var(--line-height);
+    text-wrap: pretty;
+}
+
+.hero .btn {
+    margin-top: var(--space-6);
+    height: 48px;
+    padding: 0 var(--space-5);
+    font-size: var(--text-md);
+}
+
+@keyframes enter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+        filter: blur(4px);
+    }
+}
+
+/* ---------- a project ---------- */
+
+/* --line draws the rule under a project; set it on a section to give that one a colour of its own */
+.work {
+    --line: var(--fg);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+/* the rule sits at the foot of its project, so rules in one row line up */
+.work > .rule,
+.work > .pieces {
+    margin-top: auto;
+}
+
+/* wide screens: the four side by side, a wider gap between the two pairs,
+   and the whole page on one screen when the screen is tall enough */
+.projects {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) var(--space-5) minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--space-7);
+}
+
+.hermes { grid-column: 4; }
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* logo, then name and line, then the arrow where there is a link */
+.work-row {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) auto;
+    grid-template-areas:
+        "logo . go"
+        "text text text";
+    row-gap: var(--space-4);
+    align-items: center;
+    padding-bottom: var(--space-5);
+}
+
+.work-row > .logo { grid-area: logo; }
+.work-row > div { grid-area: text; }
+.work-row > .go { grid-area: go; }
+
+.logo {
+    width: 56px;
+    height: 56px;
+}
+
+/* the Daedalus logos carry their own margin inside the file; this evens them out with the others */
+.logo-dae {
+    transform: scale(1.3);
+}
+
+.hermes .logo-dae {
+    transform: translateX(-9%) scale(1.45);  /* its drawing sits right of centre in the file */
+}
+
+.work h2 {
+    font-size: clamp(28px, 2.6vw, 40px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+}
+
+.work p {
+    max-width: 46ch;
+    margin-top: var(--space-3);
+    color: var(--accent);
+    font-size: var(--text-md);
+    line-height: var(--line-height);
+    text-wrap: pretty;
+}
+
+/* a project with a page is one big link: the arrow at the end says so */
+.go {
+    color: var(--accent);
+    transition: color var(--duration) var(--ease), transform var(--duration) var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    a.work:hover .go {
+        color: var(--fg);
+        transform: translateX(6px);
+    }
+
+    a.work:hover h2 {
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 6px;
+        text-decoration-color: var(--line);
+    }
+}
+
+a.work:focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 8px;
+}
+
+/* the rule under a project: thin lines, straight or wavy */
+.rule {
+    display: block;
+    flex: none;
+    width: 100%;
+    color: var(--line);
+    overflow: visible;
+}
+
+/* Eat the king: the set stands on its line */
+.pieces {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 44px));
+    justify-content: space-between;
+    row-gap: var(--space-1);
+    border-bottom: 1px solid var(--line);
+}
+
+.pieces img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+}
+
+/* things drift in as they come into view (js/reveal.js); without scripts they just show */
+.js .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity .7s var(--ease), transform .7s var(--ease);
+}
+
+.js .reveal.is-in {
+    opacity: 1;
+    transform: none;
+}
+
+/* ---------- footer ---------- */
+
+.site-footer {
+    padding-top: var(--space-6);
+}
+
+/* ---------- tablets: two by two, a pair to a row ---------- */
+
+@media (max-width: 1199px) {
+    .projects {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: var(--space-8);
+    }
+
+    .hermes { grid-column: auto; }
+
+    .hero {
+        min-height: 70svh;
+    }
+
+    .hero h1 {
+        font-size: clamp(38px, 7vw, 92px);
+    }
+
+    /* logo beside the name again, the piece set in one row */
+    .work-row {
+        grid-template-columns: 64px minmax(0, 1fr) auto;
+        grid-template-areas: "logo text go";
+        column-gap: var(--space-5);
+    }
+
+    .logo {
+        width: 64px;
+        height: 64px;
+    }
+
+    .pieces {
+        grid-template-columns: repeat(12, minmax(0, 40px));
+    }
+}
+
+/* ---------- phones ---------- */
+
+@media (max-width: 720px) {
+    .hero {
+        min-height: 80svh;
+        padding: calc(var(--header-height) + var(--space-7)) var(--gutter) var(--space-7);
+    }
+
+    .hero h1 {
+        font-size: clamp(38px, 7vw, 92px);
+    }
+
+    .projects {
+        display: block;
+    }
+
+    .hero p,
+    .work p {
+        font-size: var(--text-md);
+    }
+
+    .work {
+        padding-top: var(--space-7);
+    }
+
+    .work h2 {
+        font-size: 30px;
+    }
+
+    .work-row {
+        grid-template-columns: 48px minmax(0, 1fr) auto;
+        grid-template-areas: "logo text go";
+        column-gap: var(--space-4);
+        align-items: start;
+        padding-bottom: 0;
+    }
+
+    .logo {
+        width: 48px;
+        height: 48px;
+    }
+
+    .pieces {
+        grid-template-columns: repeat(6, minmax(0, 44px));
+    }
+
+    .go {
+        margin-top: var(--space-2);
+    }
+
+    /* the piece set ends flush on its line, so the next project stands a little further off */
+    .etk + .work {
+        margin-top: var(--space-5);
+    }
+
+    .work > .rule,
+    .work > .pieces {
+        margin-top: var(--space-6);
+    }
+
+    .site-footer {
+        padding-top: var(--space-8);
+    }
+}
