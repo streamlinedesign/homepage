@@ -130,7 +130,8 @@ step, no tests, no database.
   in `js/theme.js` still works): an intro, then a section per project in two
   pairs: Eat the king and Blueprint CSS, Hermes and Triton. Four in a row on
   a wide screen (the whole page fits one screen from about 1440 by 900), two
-  by two on a tablet, one column on a phone. Each is its logo, name and one
+  by two on a tablet, one column on a phone. On a wide screen the slogan is
+  two centred rows and the "Our projects" button is hidden. Each is its logo, name and one
   line, with a thin rule under it in the text colour. No gradients,
   patterns, tags, versions or buttons in the sections; each section is one
   big link.

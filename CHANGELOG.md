@@ -4,6 +4,9 @@ All notable changes, newest first. `make release` turns Unreleased into a versio
 
 ## [Unreleased]
 
+- The slogan is now "Crafting tools, games and interfaces".
+- Wide screens: the slogan runs in two centred rows and the "Our projects"
+  button is hidden, since the projects are already on screen.
 - Hermes and Triton carry an "In development" stamp: a single frame in
   the violet of their logos.
 - The "Our projects" button jumps to the group of projects, not to the Eat
