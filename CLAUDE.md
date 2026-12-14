@@ -122,7 +122,7 @@ run it, and what is still open. No marketing language.
 
 **homepage** is the Streamline homepage at https://streamlinedesign.github.io/homepage/:
 one static `index.html` with `css/`, `js/` and the Geist font files. No build
-step, no tests, no database.
+step, no tests, no database. three.js is vendored in `js/vendor/` (no npm).
 
 - Port 4140 (`make dev` serves the repo root with `npx serve`).
 - Deploy is GitHub Pages from `main`; `make deploy` is not used.
@@ -131,7 +131,9 @@ step, no tests, no database.
   pairs: Eat the king and Blueprint CSS, Hermes and Triton. Four in a row on
   a wide screen (the whole page fits one screen from about 1440 by 900), two
   by two on a tablet, one column on a phone. On a wide screen the slogan is
-  two centred rows and the "Our projects" button is hidden. Each is its logo, name and one
+  two rows on the left, the "Our projects" button is hidden, and the 3D
+  object stands on the right; elsewhere the slogan is centred (three rows on
+  a phone) with the object above it. Each is its logo, name and one
   line, with a thin rule under it in the text colour. No gradients,
   patterns, tags, versions or buttons in the sections; each section is one
   big link.
@@ -139,6 +141,11 @@ step, no tests, no database.
   Their links are stand-ins (`#hermes`, `#triton`) until they have pages.
   Both carry the "In development" stamp (`.stamp`), in the logos' violet;
   take it off a project when it is out.
+- `js/hero3d.js` draws the title's 3D object: one shape per project, built
+  from the logos (keep them in step: Triton's violet book stands on the
+  right and leans left). It cycles, follows the hovered project, and can be
+  dragged round. It is not loaded with reduced motion, and the page must
+  stay complete without it.
 - The `?v=` on the css and js addresses in `index.html` is `VERSION`; change
   it whenever one of those files changes, or returning visitors get the new
   page with old cached files.

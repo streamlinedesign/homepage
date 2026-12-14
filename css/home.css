@@ -31,6 +31,49 @@
 
 /* ---------- intro ---------- */
 
+/* the title's 3D object is drawn on a canvas behind the words (js/hero3d.js) and fades in once ready */
+.hero {
+    position: relative;
+}
+
+.hero3d {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.2s var(--ease);
+}
+
+.hero3d.is-in {
+    opacity: 1;
+}
+
+.hero-inner {
+    position: relative;
+}
+
+/* the square over the 3D object that takes a drag (placed by js/hero3d.js) */
+.hero3d-grab {
+    position: absolute;
+    z-index: 1;
+    border-radius: 50%;
+    cursor: grab;
+    touch-action: pan-y;   /* a finger turns it sideways; up and down still scrolls the page */
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.hero3d-grab.is-dragging {
+    cursor: grabbing;
+}
+
+.hero3d-grab:focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 4px;
+}
+
 .hero {
     flex: 1;
     display: grid;
@@ -255,11 +298,22 @@ a.work:focus-visible {
         display: none;
     }
 
-    /* narrower than the slogan, so it always breaks; balance then makes
-       the two rows about the same length */
+    /* the words stand on the left, in line with the header; the 3D object takes the right */
+    .hero {
+        justify-items: start;
+        padding-left: max(var(--gutter), calc((100% - var(--max-width)) / 2 + var(--gutter)));
+        text-align: left;
+    }
+
+    .hero-inner {
+        justify-items: start;
+    }
+
+    /* narrower than the slogan, so it always breaks into two rows */
     .hero h1 {
         max-width: 11em;
-        font-size: clamp(56px, min(6vw, 11svh), 100px);
+        font-size: clamp(56px, min(5.6vw, 11svh), 96px);
+        text-wrap: wrap;
     }
 }
 
@@ -273,8 +327,10 @@ a.work:focus-visible {
 
     .hermes { grid-column: auto; }
 
+    /* room above the slogan for the 3D object */
     .hero {
         min-height: 70svh;
+        padding-top: calc(var(--header-height) + 26svh);
     }
 
     .hero h1 {
@@ -318,11 +374,14 @@ a.work:focus-visible {
 
 @media (max-width: 720px) {
     .hero {
-        min-height: 80svh;
-        padding: calc(var(--header-height) + var(--space-7)) var(--gutter) var(--space-7);
+        /* the title sits below the middle of the first screen, the projects start just under it */
+        min-height: 92svh;
+        padding: calc(var(--header-height) + var(--space-7) + 14svh) var(--gutter) var(--space-7);
     }
 
+    /* three rows on every phone: too narrow for "Crafting tools," on one row, wide enough for "and interfaces" */
     .hero h1 {
+        max-width: 6.35em;
         font-size: clamp(38px, 7vw, 92px);
     }
 
