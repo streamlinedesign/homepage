@@ -247,6 +247,22 @@ a.work:focus-visible {
     padding-top: var(--space-6);
 }
 
+/* ---------- wide screens: the slogan in two centred rows, no button ---------- */
+
+@media (min-width: 1200px) {
+    /* the projects are already on screen, so the button that jumps to them is not needed */
+    .hero .btn {
+        display: none;
+    }
+
+    /* narrower than the slogan, so it always breaks; balance then makes
+       the two rows about the same length */
+    .hero h1 {
+        max-width: 11em;
+        font-size: clamp(56px, min(6vw, 11svh), 100px);
+    }
+}
+
 /* ---------- tablets: two by two, a pair to a row ---------- */
 
 @media (max-width: 1199px) {
