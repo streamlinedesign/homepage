@@ -4,6 +4,8 @@ All notable changes, newest first. `make release` turns Unreleased into a versio
 
 ## [Unreleased]
 
+- Phones: the title block sits lower on the first screen, and the slogan
+  always runs in three rows.
 - The slogan is now "Crafting tools, games and interfaces".
 - Wide screens: the slogan runs in two centred rows and the "Our projects"
   button is hidden, since the projects are already on screen.
