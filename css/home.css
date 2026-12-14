@@ -293,6 +293,13 @@ a.work:focus-visible {
 /* ---------- wide screens: the slogan in two centred rows, no button ---------- */
 
 @media (min-width: 1200px) {
+    /* the page uses nearly the whole window: side margins grow with it, and the
+       content only stops widening on very large screens */
+    :root {
+        --gutter: clamp(32px, 4vw, 96px);
+        --max-width: 2400px;
+    }
+
     /* the projects are already on screen, so the button that jumps to them is not needed */
     .hero .btn {
         display: none;
@@ -309,10 +316,18 @@ a.work:focus-visible {
         justify-items: start;
     }
 
-    /* narrower than the slogan, so it always breaks into two rows */
+    /* the title follows the projects' grid: the slogan's first row, "Crafting tools, games",
+       is --slogan-em wide in this face, and the type is sized so that row ends where the
+       left pair of project columns ends. The 3D object is centred over the right pair
+       (js/hero3d.js). --pair is that pair's width: half of what is left of the content
+       after the gaps between the four columns (4 x 48px + the 24px between the pairs),
+       plus the one gap inside the pair. */
     .hero h1 {
-        max-width: 11em;
-        font-size: clamp(56px, min(5.6vw, 11svh), 96px);
+        --slogan-em: 9.26;
+        --content: calc(min(100vw, var(--max-width)) - 2 * var(--gutter));
+        --pair: calc((var(--content) - 216px) / 2 + 48px);
+        max-width: 10.2em;   /* room for that row, not for a word more: always two rows */
+        font-size: clamp(48px, min(calc(var(--pair) / var(--slogan-em)), 12svh), 132px);
         text-wrap: wrap;
     }
 }
