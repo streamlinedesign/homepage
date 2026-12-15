@@ -140,6 +140,10 @@
     margin-top: 0;
 }
 
+.work > .pieces + .rule {
+    margin-top: var(--space-3);
+}
+
 /* wide screens: the four side by side, a wider gap between the two pairs,
    and the whole page on one screen when the screen is tall enough */
 .projects {
@@ -258,7 +262,7 @@ a.work:focus-visible {
     overflow: visible;
 }
 
-/* Eat the king: the piece set, no line under it */
+/* Eat the king: the piece set, then a thin straight line like the other projects' rules */
 .pieces {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 44px));
@@ -316,17 +320,17 @@ a.work:focus-visible {
         justify-items: start;
     }
 
-    /* the title follows the projects' grid: the slogan's first row, "Crafting tools, games",
+    /* the title follows the projects' grid: the slogan's first row, "Crafting games",
        is --slogan-em wide in this face, and the type is sized so that row ends where the
        left pair of project columns ends. The 3D object is centred over the right pair
        (js/hero3d.js). --pair is that pair's width: half of what is left of the content
        after the gaps between the four columns (4 x 48px + the 24px between the pairs),
        plus the one gap inside the pair. */
     .hero h1 {
-        --slogan-em: 9.26;
+        --slogan-em: 6.69;
         --content: calc(min(100vw, var(--max-width)) - 2 * var(--gutter));
         --pair: calc((var(--content) - 216px) / 2 + 48px);
-        max-width: 10.2em;   /* room for that row, not for a word more: always two rows */
+        max-width: 7.2em;    /* room for that row, not for a word more: always two rows */
         font-size: clamp(48px, min(calc(var(--pair) / var(--slogan-em)), 12svh), 132px);
         text-wrap: wrap;
     }
@@ -394,9 +398,9 @@ a.work:focus-visible {
         padding: calc(var(--header-height) + var(--space-7) + 14svh) var(--gutter) var(--space-7);
     }
 
-    /* three rows on every phone: too narrow for "Crafting tools," on one row, wide enough for "and interfaces" */
+    /* two rows on every phone: "Crafting games" and "& interfaces" (the space after the & does not break) */
     .hero h1 {
-        max-width: 6.35em;
+        max-width: 7.2em;
         font-size: clamp(38px, 7vw, 92px);
     }
 

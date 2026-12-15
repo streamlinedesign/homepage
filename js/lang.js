@@ -16,11 +16,11 @@
             contact: 'Kontakt',
         },
         en: {
-            meta: 'Streamline: crafting tools, games and interfaces.',
+            meta: 'Streamline: crafting games & interfaces.',
             language: 'Language',
             theme: 'Toggle theme',
             // the intro line is still a draft; chessDesc is the game's own tagline (fow-chess web/src/i18n)
-            slogan: 'Crafting tools, games and interfaces',
+            slogan: 'Crafting games &\u00a0interfaces',
             intro: 'An overview of Streamline and what we are building.',
             cta: 'Our projects',
             etkLogoAlt: 'Eat the king logo: a king lying on its side',

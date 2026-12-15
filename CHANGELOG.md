@@ -4,6 +4,14 @@ All notable changes, newest first. `make release` turns Unreleased into a versio
 
 ## [Unreleased]
 
+- The slogan is now "Crafting games & interfaces": two rows on every screen
+  ("Crafting games", "& interfaces"), and on a wide screen the type is sized so
+  the first row ends where the left pair of projects ends.
+- 3D object: Hermes is now a book (the logo's two page bands) with the wings on
+  its right, and the object is centred on the book, as if the wings were on both
+  sides. Triton is three of the same books, one violet, on the shelf.
+- Eat the king gets a thin straight line under the chess pieces, level with
+  the other projects' rules.
 - Wide screens: the page uses nearly the whole window instead of stopping at
   1440px, and the title follows the projects' grid: the slogan fills the
   left pair of columns and the 3D object is centred over the right pair.
