@@ -141,13 +141,13 @@ const OBJECTS = [
 
 // ---------- one mesh that morphs from shape to shape ----------
 
-// Every shape is read as a soup of triangles (the faces) and of line segments (the edges), in the
-// object's own space, with its fit scale applied. The triangles of every shape are sorted from left to
-// right and spread over the same N slots (a shape with fewer triangles has some twice), and so are the
-// segments over M slots. One mesh draws the slots; changing shape slides each slot from where it was
-// to where the new shape has it, and its colour with it, so the shapes grow into each other.
+// Every shape is cut into the same number of shards: its own triangles, the biggest halved again and
+// again until there are N of them, so the shards tile the faces and none lies on another. One mesh
+// draws the N shards. Changing shape pairs every shard on screen with a near one of the new shape
+// (same colour where it can), then a wave runs across from left to right: the drawn edges let go,
+// each shard lifts off in its own outline, shrinks a little, flies a short arc to its new place and
+// settles, and the new shape's edges are drawn in behind the wave.
 const PALETTE = [body, fill, accent, band, bandOnViolet].map(m => m.color);
-const slotted = (count, n) => Array.from({ length: n }, (_, k) => Math.min(count - 1, Math.floor(k * count / n)));
 const v3 = new THREE.Vector3();
 
 OBJECTS.forEach(o => {
@@ -183,70 +183,230 @@ function poseAt(o, t) {
     put(o.lines, o.lineVerts);
 }
 
-// sort left to right at rest (a little by height and depth, so equal x does not shuffle at random)
+// A shard is a piece of one triangle of a part: `w` holds, for each of its three corners, how much
+// of the triangle's corners a, b and c it is made of. The parts move (the king rolls, the wings
+// beat), and a shard stays on its triangle as they do.
+const corner = (o, s, j, out) => {
+    const v = o.partVerts[s.p], w = s.w, r = j * 3;
+    for (let x = 0; x < 3; x++) out[x] = w[r] * v[s.a * 3 + x] + w[r + 1] * v[s.b * 3 + x] + w[r + 2] * v[s.c * 3 + x];
+    return out;
+};
+const P = [new Float32Array(3), new Float32Array(3), new Float32Array(3)];
+const dist2 = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2;
+function measure(o, s) {
+    for (let j = 0; j < 3; j++) corner(o, s, j, P[j]);
+    const ux = P[1][0] - P[0][0], uy = P[1][1] - P[0][1], uz = P[1][2] - P[0][2];
+    const vx = P[2][0] - P[0][0], vy = P[2][1] - P[0][1], vz = P[2][2] - P[0][2];
+    s.area = Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx) / 2;
+    s.long = [dist2(P[0], P[1]), dist2(P[1], P[2]), dist2(P[2], P[0])].reduce((best, d, i, all) => d > all[best] ? i : best, 0);
+    s.x = (P[0][0] + P[1][0] + P[2][0]) / 3 + (P[0][1] + P[1][1] + P[2][1]) / 3 * .2 + (P[0][2] + P[1][2] + P[2][2]) / 3 * .05;
+    return s;
+}
 OBJECTS.forEach(o => {
     poseAt(o, 0);
-    const key = (verts, ids) => ids.reduce((s, id) => [s[0] + verts[id * 3], s[1] + verts[id * 3 + 1], s[2] + verts[id * 3 + 2]], [0, 0, 0]);
-    const rank = (items, ids) => items.map((it, i) => {
-        const c = key(it.verts, ids(it));
-        return [i, c[0] + c[1] * .2 + c[2] * .05];
-    }).sort((a, b) => a[1] - b[1]).map(e => items[e[0]].item);
-    o.sortedTris = rank(o.tris.map(t => ({ item: t, verts: o.partVerts[t[0]] })), it => it.item.slice(1));
-    o.sortedSegs = rank(o.segs.map(s => ({ item: s, verts: o.lineVerts[s[0]] })), it => it.item.slice(1));
+    // the triangles that have a size (a lathe has slivers of none on its axis)
+    o.shards = o.tris.map(([p, a, b, c]) => measure(o, { p, a, b, c, w: [1, 0, 0, 0, 1, 0, 0, 0, 1] })).filter(s => s.area > 1e-6);
 });
-const N = Math.max(...OBJECTS.map(o => o.tris.length)), M = Math.max(...OBJECTS.map(o => o.segs.length));
+// half as many again as the busiest shape has, so that its long thin triangles are halved too
+const N = Math.ceil(Math.max(...OBJECTS.map(o => o.shards.length)) * 1.5), M = Math.max(...OBJECTS.map(o => o.segs.length));
 OBJECTS.forEach(o => {
-    o.slotTris = slotted(o.tris.length, N).map(i => o.sortedTris[i]);
-    o.slotSegs = slotted(o.segs.length, M).map(i => o.sortedSegs[i]);
+    const list = o.shards;
+    while (list.length < N) {
+        // halve the biggest across its longest side
+        let big = 0;
+        for (let i = 1; i < list.length; i++) if (list[i].area > list[big].area) big = i;
+        const s = list[big], i = s.long, j = (i + 1) % 3, k = (i + 2) % 3, w = s.w;
+        const row = n => w.slice(n * 3, n * 3 + 3), mid = row(i).map((x, n) => (x + w[j * 3 + n]) / 2);
+        list[big] = measure(o, { ...s, w: [...row(i), ...mid, ...row(k)] });
+        list.push(measure(o, { ...s, w: [...mid, ...row(j), ...row(k)] }));
+    }
+    list.sort((a, b) => a.x - b.x);   // left to right, so shapes start out roughly paired
 });
 
 const mesh = new THREE.Group();
-const faceGeo = new THREE.BufferGeometry(), edgeGeo = new THREE.BufferGeometry();
-const facePos = new Float32Array(N * 9), faceCol = new Float32Array(N * 9), edgePos = new Float32Array(M * 6);
+const faceGeo = new THREE.BufferGeometry(), edgeGeo = new THREE.BufferGeometry(), oldGeo = new THREE.BufferGeometry(), rimGeo = new THREE.BufferGeometry();
+const facePos = new Float32Array(N * 9), faceCol = new Float32Array(N * 9);
 faceGeo.setAttribute('position', new THREE.BufferAttribute(facePos, 3));
 faceGeo.setAttribute('color', new THREE.BufferAttribute(faceCol, 3));
-edgeGeo.setAttribute('position', new THREE.BufferAttribute(edgePos, 3));
+// lines carry their own opacity, a number per end (the colour itself stays the material's)
+const lines = (geo, count) => {
+    const pos = new Float32Array(count * 6), col = new Float32Array(count * 8).fill(1);
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 4));
+    return { geo, pos, col, alpha: new Float32Array(count), wait: new Float32Array(count), count: 0 };
+};
+const fade = (l, k, a) => { l.alpha[k] = l.col[k * 8 + 3] = l.col[k * 8 + 7] = a; };
+const drawn = lines(edgeGeo, M);      // the edges of the shape it is turning into (or is)
+const leaving = lines(oldGeo, M);     // the edges of the shape it was, as they stood when it changed
+const outline = lines(rimGeo, N * 3); // each shard's own outline, only while it is in the air
+edge.vertexColors = true;
+edge.transparent = true;
+edge.depthWrite = false;
 const faceMat = face();
 faceMat.vertexColors = true;
-const faces = new THREE.Mesh(faceGeo, faceMat), edges = new THREE.LineSegments(edgeGeo, edge);
-faces.frustumCulled = edges.frustumCulled = false;
-mesh.add(faces, edges);
+faceMat.side = THREE.DoubleSide;      // a shard in the air shows whichever side it turns to us
+const faces = new THREE.Mesh(faceGeo, faceMat);
+const lineObjects = [drawn, leaving, outline].map(l => new THREE.LineSegments(l.geo, edge));
+[faces, ...lineObjects].forEach(n => { n.frustumCulled = false; });
+mesh.add(faces, ...lineObjects);
 scene.add(mesh);
 
-// where the slots are for the shape o now (target buffers), and where they were when it last changed (from)
+// where the shards and edges of the new shape are now (tgt), and where the ones on screen were when it changed (from)
 const tgt = { pos: new Float32Array(N * 9), col: new Float32Array(N * 9), edge: new Float32Array(M * 6) };
-const from = { pos: new Float32Array(N * 9), col: new Float32Array(N * 9), edge: new Float32Array(M * 6) };
+const from = { pos: new Float32Array(N * 9), col: new Float32Array(N * 9) };
 function read(o, t) {
     poseAt(o, t);
     for (let k = 0; k < N; k++) {
-        const [p, a, b, c] = o.slotTris[k], v = o.partVerts[p], col = PALETTE[o.parts[p].mat];
-        [a, b, c].forEach((id, j) => {
+        const s = o.shards[k], col = PALETTE[o.parts[s.p].mat];
+        for (let j = 0; j < 3; j++) {
             const at = k * 9 + j * 3;
-            tgt.pos[at] = v[id * 3]; tgt.pos[at + 1] = v[id * 3 + 1]; tgt.pos[at + 2] = v[id * 3 + 2];
+            corner(o, s, j, P[0]);
+            tgt.pos[at] = P[0][0]; tgt.pos[at + 1] = P[0][1]; tgt.pos[at + 2] = P[0][2];
             tgt.col[at] = col.r; tgt.col[at + 1] = col.g; tgt.col[at + 2] = col.b;
-        });
+        }
     }
-    for (let k = 0; k < M; k++) {
-        const [l, a, b] = o.slotSegs[k], v = o.lineVerts[l];
+    for (let k = 0; k < o.segs.length; k++) {
+        const [l, a, b] = o.segs[k], v = o.lineVerts[l];
         tgt.edge.set([v[a * 3], v[a * 3 + 1], v[a * 3 + 2], v[b * 3], v[b * 3 + 1], v[b * 3 + 2]], k * 6);
     }
 }
 
-const MORPH = 1.3;  // seconds a change of shape takes
+const MORPH = 1.7;      // seconds a change of shape takes
+const SWEEP = .5;       // how much of that the wave takes to cross; the rest is one shard's flight
+const SHRINK = .3;      // how much smaller a shard is at the top of its arc
+// where along the wave a point is, 0 on the left to 1 on the right (a little slanted)
+const along = (x, y) => Math.min(1, Math.max(0, (x + y * .3) / 3.2 + .5));
+const smooth = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+// a shard's flight: gathers speed gently and sinks into place
+const flight = p => p < .5 ? 16 * p ** 5 : 1 - (-2 * p + 2) ** 5 / 2;
+
+// per shard, fixed when a change starts
+const wait = new Float32Array(N), lift = new Float32Array(N * 3), mid = new Float32Array(N * 6);
+const pair = new Int32Array(N), scratchPos = new Float32Array(N * 9), scratchCol = new Float32Array(N * 9);
+const ORDERS = [[0, 1, 2], [1, 2, 0], [2, 0, 1], [0, 2, 1], [2, 1, 0], [1, 0, 2]];
+const middle = (buf, k, out, at) => {
+    for (let x = 0; x < 3; x++) out[at + x] = (buf[k * 9 + x] + buf[k * 9 + 3 + x] + buf[k * 9 + 6 + x]) / 3;
+};
+
+// A change starts: pair what is on screen with the new shape, and set every shard's flight
+function depart() {
+    from.pos.set(facePos); from.col.set(faceCol);
+    for (let k = 0; k < N; k++) { middle(from.pos, k, mid, k * 6); middle(tgt.pos, k, mid, k * 6 + 3); pair[k] = k; }
+    // how far shard a on screen is from place b in the new shape; a different colour counts as further
+    const cost = (a, b) => {
+        const f = a * 6, t = b * 6 + 3;
+        return (mid[f] - mid[t]) ** 2 + (mid[f + 1] - mid[t + 1]) ** 2 + (mid[f + 2] - mid[t + 2]) ** 2
+            + ((from.col[a * 9] - tgt.col[b * 9]) ** 2 + (from.col[a * 9 + 1] - tgt.col[b * 9 + 1]) ** 2 + (from.col[a * 9 + 2] - tgt.col[b * 9 + 2]) ** 2) * .6;
+    };
+    // swap partners wherever two shards would both travel less; a few rounds settle it
+    for (let round = 0, swapped = true; round < 4 && swapped; round++) {
+        swapped = false;
+        for (let a = 0; a < N; a++) for (let b = a + 1; b < N; b++) {
+            if (cost(pair[a], a) + cost(pair[b], b) > cost(pair[a], b) + cost(pair[b], a) + 1e-9) {
+                const x = pair[a]; pair[a] = pair[b]; pair[b] = x; swapped = true;
+            }
+        }
+    }
+    scratchPos.set(from.pos); scratchCol.set(from.col);
+    for (let k = 0; k < N; k++) {
+        const src = pair[k] * 9, at = k * 9;
+        const fx = (scratchPos[src] + scratchPos[src + 3] + scratchPos[src + 6]) / 3;
+        const fy = (scratchPos[src + 1] + scratchPos[src + 4] + scratchPos[src + 7]) / 3;
+        const fz = (scratchPos[src + 2] + scratchPos[src + 5] + scratchPos[src + 8]) / 3;
+        const tx = mid[k * 6 + 3], ty = mid[k * 6 + 4], tz = mid[k * 6 + 5];
+        // which corner goes to which: the way that turns the shard least
+        let best = 0, least = Infinity;
+        ORDERS.forEach((order, n) => {
+            let d = 0;
+            for (let j = 0; j < 3; j++) {
+                const f = src + order[j] * 3, t = at + j * 3;
+                d += (scratchPos[f] - fx - tgt.pos[t] + tx) ** 2 + (scratchPos[f + 1] - fy - tgt.pos[t + 1] + ty) ** 2 + (scratchPos[f + 2] - fz - tgt.pos[t + 2] + tz) ** 2;
+            }
+            if (d < least) { least = d; best = n; }
+        });
+        for (let j = 0; j < 3; j++) for (let x = 0; x < 3; x++) {
+            from.pos[at + j * 3 + x] = scratchPos[src + ORDERS[best][j] * 3 + x];
+            from.col[at + j * 3 + x] = scratchCol[src + ORDERS[best][j] * 3 + x];
+        }
+        // it leaves when the wave reaches the middle of its way, give or take a little of its own
+        const far = Math.hypot(tx - fx, ty - fy, tz - fz), own = (Math.sin(k * 12.9898) * 43758.5453) % 1;
+        wait[k] = Math.min(1, Math.max(0, along((fx + tx) / 2, (fy + ty) / 2) * .9 + .05 + own * .05));
+        // and flies an arc that bows away from the middle of the object, higher the further it goes
+        const ox = (fx + tx) / 2, oy = (fy + ty) / 2, oz = (fz + tz) / 2, out = Math.hypot(ox, oy, oz) || 1;
+        const high = Math.min(.5, .06 + far * .3);
+        lift[k * 3] = ox / out * high; lift[k * 3 + 1] = oy / out * high + high * .25; lift[k * 3 + 2] = oz / out * high;
+    }
+    // the edges: keep whichever set shows more as the one that leaves
+    const sum = l => { let s = 0; for (let k = 0; k < l.count; k++) s += l.alpha[k]; return s; };
+    if (sum(drawn) >= sum(leaving)) {
+        leaving.pos.set(drawn.pos); leaving.col.set(drawn.col); leaving.alpha.set(drawn.alpha); leaving.count = drawn.count;
+    }
+    for (let k = 0; k < leaving.count; k++) {
+        const p = leaving.pos, at = k * 6;
+        leaving.wait[k] = along((p[at] + p[at + 3]) / 2, (p[at + 1] + p[at + 4]) / 2);
+    }
+    leaving.geo.attributes.position.needsUpdate = true;
+}
+
 let shape = -1, progress = 1;
 function showShape(i, t, dt) {
-    if (i !== shape) {
-        // from whatever is on screen now (also half way through an earlier change)
-        from.pos.set(facePos); from.col.set(faceCol); from.edge.set(edgePos);
-        progress = shape < 0 ? 1 : 0;
+    const o = OBJECTS[i], changed = i !== shape, first = shape < 0;
+    read(o, t);
+    if (changed) {
         shape = i;
+        if (!first) depart();   // from whatever is on screen now (also half way through an earlier change)
+        drawn.count = o.segs.length;
+        if (first) { for (let k = 0; k < drawn.count; k++) fade(drawn, k, 1); }
+        else {
+            progress = 0;
+            for (let k = 0; k < drawn.count; k++) {
+                const at = k * 6;
+                drawn.wait[k] = along((tgt.edge[at] + tgt.edge[at + 3]) / 2, (tgt.edge[at + 1] + tgt.edge[at + 4]) / 2);
+            }
+        }
     }
-    read(OBJECTS[i], t);
+    const moving = progress < 1;
     progress = Math.min(1, progress + dt / MORPH);
-    const s = progress * progress * (3 - 2 * progress);
-    for (let k = 0; k < facePos.length; k++) { facePos[k] = from.pos[k] + (tgt.pos[k] - from.pos[k]) * s; faceCol[k] = from.col[k] + (tgt.col[k] - from.col[k]) * s; }
-    for (let k = 0; k < edgePos.length; k++) edgePos[k] = from.edge[k] + (tgt.edge[k] - from.edge[k]) * s;
-    faceGeo.attributes.position.needsUpdate = faceGeo.attributes.color.needsUpdate = edgeGeo.attributes.position.needsUpdate = true;
+    drawn.pos.set(tgt.edge);
+    if (!moving) {
+        facePos.set(tgt.pos); faceCol.set(tgt.col);
+        if (changed || lineObjects[1].visible) {
+            for (let k = 0; k < drawn.count; k++) fade(drawn, k, 1);
+            drawn.geo.attributes.color.needsUpdate = true;
+        }
+    } else {
+        const local = w => Math.min(1, Math.max(0, (progress - w * SWEEP) / (1 - SWEEP)));
+        for (let k = 0; k < N; k++) {
+            const e = flight(local(wait[k])), air = 4 * e * (1 - e), size = 1 - SHRINK * air, at = k * 9, m = k * 6;
+            middle(tgt.pos, k, P[1], 0);
+            const glow = Math.min(1, air * 3) * .6;   // fainter than the drawn edges
+            for (let j = 0; j < 3; j++) for (let x = 0; x < 3; x++) {
+                const n = at + j * 3 + x, f0 = mid[m + x], t0 = P[1][x];
+                facePos[n] = f0 + (t0 - f0) * e + lift[k * 3 + x] * air + ((from.pos[n] - f0) * (1 - e) + (tgt.pos[n] - t0) * e) * size;
+                faceCol[n] = from.col[n] + (tgt.col[n] - from.col[n]) * e;
+            }
+            // its outline: corner to corner, three sides
+            for (let j = 0; j < 3; j++) {
+                const a = at + j * 3, b = at + ((j + 1) % 3) * 3, s = (k * 3 + j) * 6;
+                outline.pos[s] = facePos[a]; outline.pos[s + 1] = facePos[a + 1]; outline.pos[s + 2] = facePos[a + 2];
+                outline.pos[s + 3] = facePos[b]; outline.pos[s + 4] = facePos[b + 1]; outline.pos[s + 5] = facePos[b + 2];
+                fade(outline, k * 3 + j, glow);
+            }
+        }
+        // the old edges let go just ahead of the shards, the new ones are drawn as the shards land
+        for (let k = 0; k < leaving.count; k++) {
+            const a = leaving.alpha[k] * (1 - smooth(0, .3, local(leaving.wait[k])));
+            leaving.col[k * 8 + 3] = leaving.col[k * 8 + 7] = a;
+        }
+        for (let k = 0; k < drawn.count; k++) fade(drawn, k, smooth(.62, 1, local(drawn.wait[k])));
+        outline.geo.attributes.position.needsUpdate = outline.geo.attributes.color.needsUpdate = true;
+        leaving.geo.attributes.color.needsUpdate = drawn.geo.attributes.color.needsUpdate = true;
+        if (progress === 1) for (let k = 0; k < leaving.count; k++) leaving.alpha[k] = 0;
+    }
+    drawn.geo.setDrawRange(0, drawn.count * 2);
+    leaving.geo.setDrawRange(0, leaving.count * 2);
+    lineObjects[1].visible = lineObjects[2].visible = progress < 1;
+    faceGeo.attributes.position.needsUpdate = faceGeo.attributes.color.needsUpdate = drawn.geo.attributes.position.needsUpdate = true;
 }
 
 // ---------- where it sits: over the right pair of projects on a wide screen, above the slogan otherwise ----------
