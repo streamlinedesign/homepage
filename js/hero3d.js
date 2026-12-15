@@ -2,7 +2,7 @@
 // drawn edges that turns slowly, leans toward the pointer and can be dragged
 // round in any direction. It changes every
 // few seconds between the four projects, after their logos: a toppled king
-// (Eat the king), a switch that flips when clicked (Blueprint CSS), a winged pillar (Hermes) and books
+// (Eat the king), a switch that flips when clicked (Blueprint CSS), a winged book (Hermes) and books
 // on a shelf (Triton). Pointing at a project shows that project's object.
 // Not loaded at all with reduced motion; the page is complete without it.
 import * as THREE from './vendor/three.module.min.js';
@@ -35,8 +35,9 @@ const face = () => new THREE.MeshStandardMaterial({
     flatShading: true, roughness: .55, metalness: .15,
     polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1,
 });
-const body = face(), fill = face(), accent = face();
+const body = face(), fill = face(), accent = face(), band = face(), bandOnViolet = face();
 accent.color.set(VIOLET);
+bandOnViolet.color.set(VIOLET).lerp(new THREE.Color('#0a0a09'), .55);  // the dark bands of the violet book, as in the logo
 const edge = new THREE.LineBasicMaterial();
 
 // key light in the text colour from the upper left, a violet light from behind on the right
@@ -56,6 +57,18 @@ function solid(parent, geometry, material = body) {
 }
 const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
 const at = (part, x, y, z = 0) => { part.position.set(x, y, z); return part; };
+
+// a book as in the Hermes and Triton logos: an upright slab with a band near the top and one near the foot.
+// Built round its own middle; the violet one has darker bands.
+function book(parent, w, h, d, violet = false) {
+    const b = new THREE.Group();
+    solid(b, box(w, h, d), violet ? accent : body);
+    for (const y of [.316, -.323]) {  // from the logo: bands at 22 and 114 of 144 down the book, 9 thick
+        at(solid(b, box(w + .03, h * .0625, d + .03), violet ? bandOnViolet : band), 0, y * h);
+    }
+    parent.add(b);
+    return b;
+}
 
 // every object fits a box about 2 units tall and is built round its own middle
 function make(name, fit, build) {
@@ -99,32 +112,31 @@ const OBJECTS = [
             thumb.position.x = (on ? .5 : -.5) * (2 * (1 - Math.pow(1 - k, 3)) - 1);  // from the other side to this one
         };
     }),
-    // Hermes: a pillar with three violet wing bars that beat a little
-    make('hermes', .92, (g, o) => {
-        at(solid(g, box(.5, 1.9, .5)), -.62, 0);
-        at(solid(g, box(.56, .1, .56)), -.62, .62);
-        at(solid(g, box(.56, .1, .56)), -.62, -.62);
+    // Hermes: a book with three violet wing bars on its right that beat a little. The book is the
+    // middle of the object, so it turns on its own axis, as if there were wings on the left too
+    make('hermes', .85, (g, o) => {
+        book(g, .5, 1.9, 1);
         const bars = [[1.25, .5, 14], [1.0, .12, 8], [.72, -.26, 2]].map(([len, y, deg]) => {
             const hinge = new THREE.Group();
             at(solid(hinge, box(len, .24, .24), accent), len / 2, 0);
-            hinge.position.set(-.3, y, 0);
+            hinge.position.set(.32, y, 0);
             hinge.userData.rest = THREE.MathUtils.degToRad(deg);
             g.add(hinge);
             return hinge;
         });
         o.turn = t => bars.forEach((b, i) => { b.rotation.z = b.userData.rest + Math.sin(t * 1.6 - i * .5) * .1; });
     }),
-    // Triton: two books upright and a violet one leaning, on a shelf
+    // Triton: two books upright and a violet one leaning, on a shelf (the same books as Hermes's)
     make('triton', .84, (g, o) => {
         // measured from the logo: the violet book stands right of the other two and
         // leans LEFT, turning on its bottom left corner until its top touches them
-        at(solid(g, box(.44, 1.55, .95)), -.75, 0);
-        at(solid(g, box(.44, 1.55, .95)), -.24, 0);
+        at(book(g, .44, 1.55, .95), -.75, 0);
+        at(book(g, .44, 1.55, .95), -.24, 0);
         at(solid(g, box(2.2, .12, 1.05)), 0, -.84);
         const lean = new THREE.Group();
-        at(solid(lean, box(.44, 1.55, .95), accent), .22, .775);  // built up and to the right of the pivot
+        at(book(lean, .44, 1.55, .95, true), .22, .775);  // built up and to the right of the pivot
         lean.position.set(.51, -.775, 0);
-        lean.rotation.z = THREE.MathUtils.degToRad(20);            // anticlockwise from the front: top to the left
+        lean.rotation.z = THREE.MathUtils.degToRad(20);    // anticlockwise from the front: top to the left
         g.add(lean);
     }),
 ];
@@ -176,6 +188,7 @@ function theme() {
     const fg = css.getPropertyValue('--fg').trim(), bg = css.getPropertyValue('--bg').trim();
     const dark = document.documentElement.dataset.theme === 'dark';
     edge.color.set(fg);
+    band.color.set(bg).lerp(new THREE.Color(fg), .55);   // the page bands: halfway to the text colour
     fill.color.set(fg);                                  // the switch's thumb: filled is on
     body.color.set(bg).lerp(new THREE.Color(fg), dark ? .16 : .0);
     key.color.set(dark ? fg : '#ffffff');

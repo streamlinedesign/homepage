@@ -133,7 +133,7 @@ step, no tests, no database. three.js is vendored in `js/vendor/` (no npm).
   by two on a tablet, one column on a phone. On a wide screen the slogan is
   two rows on the left, the "Our projects" button is hidden, and the 3D
   object is centred over the right pair of projects, the slogan sized to fill the left pair (the page is nearly as wide
-  as the window there); elsewhere the slogan is centred (three rows on
+  as the window there); elsewhere the slogan is centred (two rows on
   a phone) with the object above it. Each is its logo, name and one
   line, with a thin rule under it in the text colour. No gradients,
   patterns, tags, versions or buttons in the sections; each section is one

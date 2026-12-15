@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Streamline: crafting tools, games and interfaces." data-i18n-content="meta">
+    <meta name="description" content="Streamline: crafting games &amp; interfaces." data-i18n-content="meta">
     <title>Streamline</title>
 
     <script>
@@ -16,10 +16,10 @@
 
     <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
     <!-- ?v= is VERSION: change it with every release so browsers do not pair a new page with old, cached styles or scripts -->
-    <link rel="stylesheet" href="css/site-font.css?v=0.4.2">
-    <link rel="stylesheet" href="css/tokens.css?v=0.4.2">
-    <link rel="stylesheet" href="css/base.css?v=0.4.2">
-    <link rel="stylesheet" href="css/home.css?v=0.4.2">
+    <link rel="stylesheet" href="css/site-font.css?v=0.4.3">
+    <link rel="stylesheet" href="css/tokens.css?v=0.4.3">
+    <link rel="stylesheet" href="css/base.css?v=0.4.3">
+    <link rel="stylesheet" href="css/home.css?v=0.4.3">
 </head>
 
 <body>
@@ -43,7 +43,7 @@
     <main>
         <section class="hero">
             <div class="hero-inner">
-                <h1 data-i18n="slogan">Crafting tools, games and interfaces</h1>
+                <h1 data-i18n="slogan">Crafting games &amp; interfaces</h1>
                 <p data-i18n="intro">An overview of Streamline and what we are building.</p>
                 <!-- goes to the group, not to the first project: jumping to a link focuses it, and its focus ring then shows as a frame round Eat the king -->
                 <a class="btn btn-primary" href="#projects" data-i18n="cta">Our projects</a>
@@ -66,6 +66,7 @@
                 <svg class="go" width="20" height="20" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M8.15 3.15a.5.5 0 0 1 .7 0l4 4a.5.5 0 0 1 0 .7l-4 4a.5.5 0 0 1-.7-.7L11.29 8H2.5a.5.5 0 0 1 0-1h8.79L8.15 3.85a.5.5 0 0 1 0-.7Z" fill="currentColor"/></svg>
             </div>
             <div class="pieces" role="img" aria-label="King, queen, rook, bishop, knight and pawn, in white and black" data-i18n-aria-label="piecesAlt"><img src="img/pieces/wK.svg" alt="" width="56" height="56" draggable="false"><img src="img/pieces/wQ.svg" alt="" width="56" height="56" draggable="false"><img src="img/pieces/wR.svg" alt="" width="56" height="56" draggable="false"><img src="img/pieces/wB.svg" alt="" width="56" height="56" draggable="false"><img src="img/pieces/wN.svg" alt="" width="56" height="56" draggable="false"><img src="img/pieces/wP.svg" alt="" width="56" height="56" draggable="false"><img src="img/pieces/bK.svg" alt="" width="56" height="56" draggable="false"><img src="img/pieces/bQ.svg" alt="" width="56" height="56" draggable="false"><img src="img/pieces/bR.svg" alt="" width="56" height="56" draggable="false"><img src="img/pieces/bB.svg" alt="" width="56" height="56" draggable="false"><img src="img/pieces/bN.svg" alt="" width="56" height="56" draggable="false"><img src="img/pieces/bP.svg" alt="" width="56" height="56" draggable="false"></div>
+            <svg class="rule" height="16" aria-hidden="true"><line x1="0" y1="8" x2="100%" y2="8" stroke="currentColor" stroke-width="1"/></svg>
         </a>
 
         <!-- the logo is blueprint-paper docs/favicon.svg -->
@@ -120,15 +121,15 @@
         </div>
     </footer>
 
-    <script src="js/theme.js?v=0.4.2"></script>
-    <script src="js/reveal.js?v=0.4.2"></script>
-    <script src="js/lang.js?v=0.4.2"></script>
+    <script src="js/theme.js?v=0.4.3"></script>
+    <script src="js/reveal.js?v=0.4.3"></script>
+    <script src="js/lang.js?v=0.4.3"></script>
     <!-- the title's 3D object: fetched only where motion is welcome, after everything else -->
     <script>
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
             const s = document.createElement('script');
             s.type = 'module';
-            s.src = 'js/hero3d.js?v=0.4.2';
+            s.src = 'js/hero3d.js?v=0.4.3';
             document.body.append(s);
         }
     </script>
