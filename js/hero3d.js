@@ -165,7 +165,7 @@ function layout() {
         const left = pair[0].left, right = pair[1].right;
         half = Math.min((right - left) * .2, h * .27, 220);  // the longest shape, the king, is about 2.7 halves wide
         x = (left + right) / 2 - box.left;
-        y = (title.top + title.bottom) / 2 - box.top;
+        y = (title.top + title.bottom) / 2 - box.top + half * .4;   // a little below the middle of the slogan
     } else {
         const head = document.querySelector('.site-header').getBoundingClientRect().bottom - box.top;
         const room = title.top - box.top - head;

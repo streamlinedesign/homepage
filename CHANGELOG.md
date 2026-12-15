@@ -4,6 +4,11 @@ All notable changes, newest first. `make release` turns Unreleased into a versio
 
 ## [Unreleased]
 
+- Hermes is "A Rust GUI library".
+- Eat the king's chess pieces are hidden (`hidden` on `.pieces` in `index.html`;
+  take it off to bring them back).
+- Wide screens: the projects sit at the foot of the screen with room above them,
+  have no line under them, and the 3D object stands a little lower.
 - The intro line is now "A catalogue of software created by our team".
 - The project lines have no full stop at the end.
 - Every project has the same thin straight rule as Eat the king (the ticked and
