@@ -4,6 +4,12 @@ All notable changes, newest first. `make release` turns Unreleased into a versio
 
 ## [Unreleased]
 
+- The intro line is now "A catalogue of software created by our team".
+- The project lines have no full stop at the end.
+- Every project has the same thin straight rule as Eat the king (the ticked and
+  wavy rules are gone).
+- On a phone the footer has no line above it.
+- The footer reads "※ © 2026 Streamline".
 - The projects sit higher: the intro no longer stretches to fill the screen, so
   on a phone the first project is on the first screen.
 - The projects no longer slide in as they scroll into view; they are there at

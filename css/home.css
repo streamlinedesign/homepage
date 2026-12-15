@@ -1,6 +1,6 @@
 /* =========================================================
    Homepage: one page that scrolls, on one ground. The intro, then a
-   section per project with a thin rule under it, straight or wavy, in
+   section per project with a thin straight rule under it, in
    the text colour. The page is dark unless the visitor
    switches it (the inline script in index.html).
    Values come from tokens.css.
@@ -245,7 +245,7 @@ a.work:focus-visible {
     outline-offset: 8px;
 }
 
-/* the rule under a project: thin lines, straight or wavy */
+/* the rule under a project: one thin straight line */
 .rule {
     display: block;
     flex: none;
@@ -427,5 +427,11 @@ a.work:focus-visible {
 
     .site-footer {
         padding-top: var(--space-8);
+    }
+
+    /* no line above the footer on a phone */
+    .footer-inner {
+        border-top: 0;
+        padding-top: 0;
     }
 }
