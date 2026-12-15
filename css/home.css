@@ -60,7 +60,7 @@
     z-index: 1;
     border-radius: 50%;
     cursor: grab;
-    touch-action: pan-y;   /* a finger turns it sideways; up and down still scrolls the page */
+    touch-action: none;   /* a finger turns it any way, like any 3D viewer; scroll from outside the circle */
     -webkit-user-select: none;
     user-select: none;
 }
@@ -75,7 +75,7 @@
 }
 
 .hero {
-    flex: 1;
+    flex: none;   /* the projects follow the intro closely instead of sinking to the foot of the screen */
     display: grid;
     place-items: center;
     padding: calc(var(--header-height) + var(--space-4)) var(--gutter) var(--space-7);
@@ -134,10 +134,6 @@
 .work > .rule,
 .work > .pieces {
     margin-top: auto;
-}
-
-.work > .stamp + .rule {
-    margin-top: 0;
 }
 
 .work > .pieces + .rule {
@@ -210,18 +206,14 @@ main {
     text-wrap: pretty;
 }
 
-/* the stamp on a project that is not out yet: a flat single frame in the
-   violet of the Hermes and Triton logos. On a wide screen it stands just above the
-   project's rule; on tablets and phones it is pinned beside the arrow */
+/* the stamp on a project that is not out yet: a flat single frame in the text
+   colour (paper in the dark theme), in the place of the arrow */
 .stamp {
-    --violet: #8a6cf0;
-    align-self: flex-start;
-    margin-top: auto;
-    margin-bottom: var(--space-4);
+    grid-area: go;
     padding: 5px 10px 4px;
-    border: 1.5px solid var(--violet);
+    border: 1.5px solid var(--fg);
     border-radius: 3px;
-    color: var(--violet);
+    color: var(--fg);
     font-size: var(--text-xs);
     line-height: 1;
     letter-spacing: 0.04em;
@@ -276,18 +268,6 @@ a.work:focus-visible {
     aspect-ratio: 1;
 }
 
-/* things drift in as they come into view (js/reveal.js); without scripts they just show */
-.js .reveal {
-    opacity: 0;
-    transform: translateY(16px);
-    transition: opacity .7s var(--ease), transform .7s var(--ease);
-}
-
-.js .reveal.is-in {
-    opacity: 1;
-    transform: none;
-}
-
 /* ---------- footer ---------- */
 
 .site-footer {
@@ -311,6 +291,8 @@ a.work:focus-visible {
 
     /* the words stand on the left, in line with the header; the 3D object takes the right */
     .hero {
+        padding-top: calc(var(--header-height) + var(--space-6));
+        padding-bottom: var(--space-6);
         justify-items: start;
         padding-left: max(var(--gutter), calc((100% - var(--max-width)) / 2 + var(--gutter)));
         text-align: left;
@@ -348,8 +330,8 @@ a.work:focus-visible {
 
     /* room above the slogan for the 3D object */
     .hero {
-        min-height: 70svh;
-        padding-top: calc(var(--header-height) + 26svh);
+        padding-top: calc(var(--header-height) + 22svh);
+        padding-bottom: var(--space-6);
     }
 
     .hero h1 {
@@ -372,30 +354,14 @@ a.work:focus-visible {
         grid-template-columns: repeat(12, minmax(0, 40px));
     }
 
-    /* the stamp is pinned beside the arrow, level with the name */
-    .work {
-        position: relative;
-    }
-
-    .stamp {
-        position: absolute;
-        top: 6px;
-        right: 44px;
-        margin: 0;
-    }
-
-    .work > .stamp + .rule {
-        margin-top: auto;
-    }
 }
 
 /* ---------- phones ---------- */
 
 @media (max-width: 720px) {
     .hero {
-        /* the title sits below the middle of the first screen, the projects start just under it */
-        min-height: 92svh;
-        padding: calc(var(--header-height) + var(--space-7) + 14svh) var(--gutter) var(--space-7);
+        /* the object, then the title, and the projects start just under them, on the first screen */
+        padding: calc(var(--header-height) + var(--space-7) + 18svh) var(--gutter) var(--space-6);
     }
 
     /* two rows on every phone: "Crafting games" and "& interfaces" (the space after the & does not break) */
@@ -442,10 +408,9 @@ a.work:focus-visible {
         margin-top: var(--space-2);
     }
 
-    /* smaller, so it clears the name on a narrow phone */
+    /* smaller, so it clears the logo on a narrow phone */
     .stamp {
-        top: calc(var(--space-7) + 9px);  /* under the project's top padding */
-        right: 36px;
+        margin-top: var(--space-2);
         padding: 4px 7px 3px;
         font-size: 11px;
     }
@@ -456,8 +421,7 @@ a.work:focus-visible {
     }
 
     .work > .rule,
-    .work > .pieces,
-    .work > .stamp + .rule {
+    .work > .pieces {
         margin-top: var(--space-6);
     }
 

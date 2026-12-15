@@ -4,6 +4,17 @@ All notable changes, newest first. `make release` turns Unreleased into a versio
 
 ## [Unreleased]
 
+- The projects sit higher: the intro no longer stretches to fill the screen, so
+  on a phone the first project is on the first screen.
+- The projects no longer slide in as they scroll into view; they are there at
+  once (`js/reveal.js` is gone).
+- The "In development" stamp is paper-coloured (the text colour, so ink in the
+  light theme) and takes the place of the arrow on Hermes and Triton.
+- The 3D object turns like a normal 3D viewer: a finger or mouse turns it both
+  ways (a finger used to turn it sideways only), a bit faster, from a larger
+  area, and it keeps its shape for longer after being turned. Scroll the page
+  from outside that circle.
+- The light behind the 3D object is paper-coloured instead of violet.
 - The slogan is now "Crafting games & interfaces": two rows on every screen
   ("Crafting games", "& interfaces"), and on a wide screen the type is sized so
   the first row ends where the left pair of projects ends.

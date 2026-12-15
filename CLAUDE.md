@@ -140,8 +140,8 @@ step, no tests, no database. three.js is vendored in `js/vendor/` (no npm).
   big link.
 - The Hermes and Triton logos come from the Daedalus design system artifact.
   Their links are stand-ins (`#hermes`, `#triton`) until they have pages.
-  Both carry the "In development" stamp (`.stamp`), in the logos' violet;
-  take it off a project when it is out.
+  Both carry the "In development" stamp (`.stamp`), in the text colour, where
+  the arrow is on the other two; take it off a project when it is out.
 - `js/hero3d.js` draws the title's 3D object: one shape per project, built
   from the logos (keep them in step: Triton's violet book stands on the
   right and leans left). It cycles, follows the hovered project, and can be

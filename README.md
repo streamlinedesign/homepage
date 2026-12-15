@@ -15,8 +15,7 @@ https://streamlinedesign.github.io/homepage/ from `main` by GitHub Pages.
   king, Blueprint CSS, Hermes, Triton), each with its logo and a thin rule.
 - `css/`: tokens, base styles, the Geist font face, and `home.css` with the
   layout and each project's line colour (at the top of the file).
-- `js/`: every text in EN and HR (`lang.js`), theme toggle, and `reveal.js`,
-  which lets things drift in as they scroll into view. The language switch is
+- `js/`: every text in EN and HR (`lang.js`), and the theme toggle. The language switch is
   `hidden` in `index.html` for now.
 - `js/hero3d.js`, `js/vendor/`: the title's 3D object and three.js 0.170 (MIT,
   licence beside it), loaded last and only where motion is welcome.
