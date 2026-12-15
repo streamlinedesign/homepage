@@ -4,6 +4,8 @@ All notable changes, newest first. `make release` turns Unreleased into a versio
 
 ## [Unreleased]
 
+- Eat the king links to https://eat-the-king.org; Blueprint CSS links to its new
+  page, https://streamlinedesign.github.io/blueprint-paper/homepage/.
 - The 3D object morphs from one shape to the next (faces, edges and colours
   slide into place) instead of shrinking away and growing back.
 - Phone: no "Our projects" button, and the 3D object is bigger.
