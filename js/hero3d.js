@@ -1,7 +1,6 @@
 // The title's one 3D object (three.js, js/vendor): a solid, faceted model with
 // drawn edges that turns slowly, leans toward the pointer and can be dragged
-// round in any direction. It changes every
-// few seconds between the four projects, after their logos: a toppled king
+// round in any direction. Every few seconds it morphs into the next of the four projects, after their logos: a toppled king
 // (Eat the king), a switch that flips when clicked (Blueprint CSS), a winged book (Hermes) and books
 // on a shelf (Triton). Pointing at a project shows that project's object.
 // Not loaded at all with reduced motion; the page is complete without it.
@@ -73,9 +72,8 @@ function book(parent, w, h, d, violet = false) {
 // every object fits a box about 2 units tall and is built round its own middle
 function make(name, fit, build) {
     const root = new THREE.Group(), pose = new THREE.Group();
-    root.add(pose);
-    scene.add(root);
-    const o = { name, fit, root, pose, shown: 0, turn: () => {}, click: () => {} };
+    root.add(pose);   // not in the scene: the shapes are only read for the one mesh that morphs (below)
+    const o = { name, fit, root, pose, turn: () => {}, click: () => {} };
     build(pose, o);
     return o;
 }
@@ -141,6 +139,116 @@ const OBJECTS = [
     }),
 ];
 
+// ---------- one mesh that morphs from shape to shape ----------
+
+// Every shape is read as a soup of triangles (the faces) and of line segments (the edges), in the
+// object's own space, with its fit scale applied. The triangles of every shape are sorted from left to
+// right and spread over the same N slots (a shape with fewer triangles has some twice), and so are the
+// segments over M slots. One mesh draws the slots; changing shape slides each slot from where it was
+// to where the new shape has it, and its colour with it, so the shapes grow into each other.
+const PALETTE = [body, fill, accent, band, bandOnViolet].map(m => m.color);
+const slotted = (count, n) => Array.from({ length: n }, (_, k) => Math.min(count - 1, Math.floor(k * count / n)));
+const v3 = new THREE.Vector3();
+
+OBJECTS.forEach(o => {
+    o.parts = []; o.lines = []; o.tris = []; o.segs = [];
+    o.pose.traverse(n => {
+        if (n.isMesh) {
+            const g = n.geometry, p = o.parts.length, idx = g.index;
+            o.parts.push({ node: n, pos: g.attributes.position, mat: PALETTE.indexOf(n.material.color) });
+            const count = idx ? idx.count : g.attributes.position.count;
+            for (let i = 0; i < count; i += 3) o.tris.push(idx ? [p, idx.getX(i), idx.getX(i + 1), idx.getX(i + 2)] : [p, i, i + 1, i + 2]);
+        } else if (n.isLineSegments) {
+            const l = o.lines.length;
+            o.lines.push({ node: n, pos: n.geometry.attributes.position });
+            for (let i = 0; i < n.geometry.attributes.position.count; i += 2) o.segs.push([l, i, i + 1]);
+        }
+    });
+    o.partVerts = o.parts.map(p => new Float32Array(p.pos.count * 3));
+    o.lineVerts = o.lines.map(l => new Float32Array(l.pos.count * 3));
+});
+
+// the shape as it is at time t: every vertex into the object's space, fit applied
+function poseAt(o, t) {
+    o.turn(t);
+    o.root.updateMatrixWorld(true);
+    const put = (list, out) => list.forEach((item, i) => {
+        const m = item.node.matrixWorld, a = item.pos, b = out[i];
+        for (let j = 0; j < a.count; j++) {
+            v3.fromBufferAttribute(a, j).applyMatrix4(m).multiplyScalar(o.fit);
+            b[j * 3] = v3.x; b[j * 3 + 1] = v3.y; b[j * 3 + 2] = v3.z;
+        }
+    });
+    put(o.parts, o.partVerts);
+    put(o.lines, o.lineVerts);
+}
+
+// sort left to right at rest (a little by height and depth, so equal x does not shuffle at random)
+OBJECTS.forEach(o => {
+    poseAt(o, 0);
+    const key = (verts, ids) => ids.reduce((s, id) => [s[0] + verts[id * 3], s[1] + verts[id * 3 + 1], s[2] + verts[id * 3 + 2]], [0, 0, 0]);
+    const rank = (items, ids) => items.map((it, i) => {
+        const c = key(it.verts, ids(it));
+        return [i, c[0] + c[1] * .2 + c[2] * .05];
+    }).sort((a, b) => a[1] - b[1]).map(e => items[e[0]].item);
+    o.sortedTris = rank(o.tris.map(t => ({ item: t, verts: o.partVerts[t[0]] })), it => it.item.slice(1));
+    o.sortedSegs = rank(o.segs.map(s => ({ item: s, verts: o.lineVerts[s[0]] })), it => it.item.slice(1));
+});
+const N = Math.max(...OBJECTS.map(o => o.tris.length)), M = Math.max(...OBJECTS.map(o => o.segs.length));
+OBJECTS.forEach(o => {
+    o.slotTris = slotted(o.tris.length, N).map(i => o.sortedTris[i]);
+    o.slotSegs = slotted(o.segs.length, M).map(i => o.sortedSegs[i]);
+});
+
+const mesh = new THREE.Group();
+const faceGeo = new THREE.BufferGeometry(), edgeGeo = new THREE.BufferGeometry();
+const facePos = new Float32Array(N * 9), faceCol = new Float32Array(N * 9), edgePos = new Float32Array(M * 6);
+faceGeo.setAttribute('position', new THREE.BufferAttribute(facePos, 3));
+faceGeo.setAttribute('color', new THREE.BufferAttribute(faceCol, 3));
+edgeGeo.setAttribute('position', new THREE.BufferAttribute(edgePos, 3));
+const faceMat = face();
+faceMat.vertexColors = true;
+const faces = new THREE.Mesh(faceGeo, faceMat), edges = new THREE.LineSegments(edgeGeo, edge);
+faces.frustumCulled = edges.frustumCulled = false;
+mesh.add(faces, edges);
+scene.add(mesh);
+
+// where the slots are for the shape o now (target buffers), and where they were when it last changed (from)
+const tgt = { pos: new Float32Array(N * 9), col: new Float32Array(N * 9), edge: new Float32Array(M * 6) };
+const from = { pos: new Float32Array(N * 9), col: new Float32Array(N * 9), edge: new Float32Array(M * 6) };
+function read(o, t) {
+    poseAt(o, t);
+    for (let k = 0; k < N; k++) {
+        const [p, a, b, c] = o.slotTris[k], v = o.partVerts[p], col = PALETTE[o.parts[p].mat];
+        [a, b, c].forEach((id, j) => {
+            const at = k * 9 + j * 3;
+            tgt.pos[at] = v[id * 3]; tgt.pos[at + 1] = v[id * 3 + 1]; tgt.pos[at + 2] = v[id * 3 + 2];
+            tgt.col[at] = col.r; tgt.col[at + 1] = col.g; tgt.col[at + 2] = col.b;
+        });
+    }
+    for (let k = 0; k < M; k++) {
+        const [l, a, b] = o.slotSegs[k], v = o.lineVerts[l];
+        tgt.edge.set([v[a * 3], v[a * 3 + 1], v[a * 3 + 2], v[b * 3], v[b * 3 + 1], v[b * 3 + 2]], k * 6);
+    }
+}
+
+const MORPH = 1.3;  // seconds a change of shape takes
+let shape = -1, progress = 1;
+function showShape(i, t, dt) {
+    if (i !== shape) {
+        // from whatever is on screen now (also half way through an earlier change)
+        from.pos.set(facePos); from.col.set(faceCol); from.edge.set(edgePos);
+        progress = shape < 0 ? 1 : 0;
+        shape = i;
+    }
+    read(OBJECTS[i], t);
+    progress = Math.min(1, progress + dt / MORPH);
+    const s = progress * progress * (3 - 2 * progress);
+    for (let k = 0; k < facePos.length; k++) { facePos[k] = from.pos[k] + (tgt.pos[k] - from.pos[k]) * s; faceCol[k] = from.col[k] + (tgt.col[k] - from.col[k]) * s; }
+    for (let k = 0; k < edgePos.length; k++) edgePos[k] = from.edge[k] + (tgt.edge[k] - from.edge[k]) * s;
+    faceGeo.attributes.position.needsUpdate = faceGeo.attributes.color.needsUpdate = edgeGeo.attributes.position.needsUpdate = true;
+}
+
 // ---------- where it sits: over the right pair of projects on a wide screen, above the slogan otherwise ----------
 
 let unit = 1, size = 1;
@@ -169,7 +277,7 @@ function layout() {
     } else {
         const head = document.querySelector('.site-header').getBoundingClientRect().bottom - box.top;
         const room = title.top - box.top - head;
-        half = Math.min(room * .36, w <= 720 ? 78 : 110);
+        half = Math.min(room * (w <= 720 ? .4 : .36), w <= 720 ? 96 : 110);
         x = w / 2;
         y = head + room * .5;
     }
@@ -199,6 +307,7 @@ function theme() {
 new MutationObserver(theme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
 // ---------- which object shows: each in turn, or the project being pointed at ----------
+// (the mesh morphs from one to the next, see above)
 
 const HOLD = 4.5;  // seconds each object stays
 let current = 0, since = 0, held = null;
@@ -292,18 +401,12 @@ function frame(now) {
     lean.x += (pointer.x - lean.x) * ease;
     lean.y += (pointer.y - lean.y) * ease;
 
-    OBJECTS.forEach((o, i) => {
-        // the one leaving shrinks and turns away as the next grows in
-        o.shown += ((i === current ? 1 : 0) - o.shown) * (1 - Math.exp(-dt * 7));
-        o.root.visible = o.shown > .01;
-        if (!o.root.visible) return;
-        o.turn(t);
-        o.root.position.set(home.x, home.y + Math.sin(t * .8) * unit * 6, 0);
-        o.root.scale.setScalar(size * o.fit * o.shown);
-        // its own slow sway and lean, then whatever the visitor has turned it by
-        sway.set(.3 + lean.y * .5, -.32 + Math.sin(t * .45) * .3 + lean.x * .6 + (1 - o.shown) * 2.2, 0);  // mostly from the front, so each shape reads like its logo
-        o.root.quaternion.setFromEuler(sway).premultiply(turned);
-    });
+    showShape(current, t, dt);
+    mesh.position.set(home.x, home.y + Math.sin(t * .8) * unit * 6, 0);
+    mesh.scale.setScalar(size);
+    // its own slow sway and lean, then whatever the visitor has turned it by
+    sway.set(.3 + lean.y * .5, -.32 + Math.sin(t * .45) * .3 + lean.x * .6, 0);  // mostly from the front, so each shape reads like its logo
+    mesh.quaternion.setFromEuler(sway).premultiply(turned);
     renderer.render(scene, camera);
     if (visible && !document.hidden) raf = requestAnimationFrame(frame);
 }
