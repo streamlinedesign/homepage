@@ -142,7 +142,7 @@ const OBJECTS = [
 // ---------- one mesh that morphs from shape to shape ----------
 
 // Every shape is cut into the same number of shards: its own triangles, the biggest halved again and
-// again until there are N of them, so the shards tile the faces and none lies on another. One mesh
+// again (the longest first) until there are N of them, so the shards tile the faces and none lies on another. One mesh
 // draws the N shards. Changing shape pairs every shard on screen with a near one of the new shape
 // (same colour where it can), then a wave runs across from left to right: the drawn edges let go,
 // each shard lifts off in its own outline, shrinks a little, flies a short arc to its new place and
@@ -198,7 +198,9 @@ function measure(o, s) {
     const ux = P[1][0] - P[0][0], uy = P[1][1] - P[0][1], uz = P[1][2] - P[0][2];
     const vx = P[2][0] - P[0][0], vy = P[2][1] - P[0][1], vz = P[2][2] - P[0][2];
     s.area = Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx) / 2;
-    s.long = [dist2(P[0], P[1]), dist2(P[1], P[2]), dist2(P[2], P[0])].reduce((best, d, i, all) => d > all[best] ? i : best, 0);
+    const sides = [dist2(P[0], P[1]), dist2(P[1], P[2]), dist2(P[2], P[0])];
+    s.long = sides.indexOf(Math.max(...sides));
+    s.reach = sides[s.long];
     s.x = (P[0][0] + P[1][0] + P[2][0]) / 3 + (P[0][1] + P[1][1] + P[2][1]) / 3 * .2 + (P[0][2] + P[1][2] + P[2][2]) / 3 * .05;
     return s;
 }
@@ -212,9 +214,10 @@ const N = Math.ceil(Math.max(...OBJECTS.map(o => o.shards.length)) * 1.5), M = M
 OBJECTS.forEach(o => {
     const list = o.shards;
     while (list.length < N) {
-        // halve the biggest across its longest side
+        // halve the one with the longest side across that side: long thin triangles (the king's
+        // body, the shelf) would fly as needles, so they are cut down to compact pieces first
         let big = 0;
-        for (let i = 1; i < list.length; i++) if (list[i].area > list[big].area) big = i;
+        for (let i = 1; i < list.length; i++) if (list[i].reach > list[big].reach) big = i;
         const s = list[big], i = s.long, j = (i + 1) % 3, k = (i + 2) % 3, w = s.w;
         const row = n => w.slice(n * 3, n * 3 + 3), mid = row(i).map((x, n) => (x + w[j * 3 + n]) / 2);
         list[big] = measure(o, { ...s, w: [...row(i), ...mid, ...row(k)] });
