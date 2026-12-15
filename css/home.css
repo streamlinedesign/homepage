@@ -132,11 +132,15 @@
 
 /* the rule sits at the foot of its project, so rules in one row line up */
 .work > .rule,
-.work > .pieces {
+.work > .pieces[hidden] {
+    display: none;
+}
+
+.pieces {
     margin-top: auto;
 }
 
-.work > .pieces + .rule {
+.work > .pieces:not([hidden]) + .rule {
     margin-top: var(--space-3);
 }
 
@@ -254,7 +258,7 @@ a.work:focus-visible {
     overflow: visible;
 }
 
-/* Eat the king: the piece set, then a thin straight line like the other projects' rules */
+/* Eat the king: the piece set (hidden in index.html for now), then a thin straight line like the other projects' rules */
 .pieces {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 44px));
@@ -284,13 +288,21 @@ a.work:focus-visible {
         --max-width: 2400px;
     }
 
+    /* no line under a project on a wide screen */
+    .work > .rule {
+        display: none;
+    }
+
     /* the projects are already on screen, so the button that jumps to them is not needed */
     .hero .btn {
         display: none;
     }
 
-    /* the words stand on the left, in line with the header; the 3D object takes the right */
+    /* the words stand on the left, in line with the header; the 3D object takes the right.
+       The hero takes the room that is left, so the projects sit at the foot of the screen */
     .hero {
+        flex: 1;
+        align-content: start;
         padding-top: calc(var(--header-height) + var(--space-6));
         padding-bottom: var(--space-6);
         justify-items: start;
