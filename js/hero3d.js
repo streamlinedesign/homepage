@@ -240,7 +240,7 @@ const lines = (geo, count) => {
 };
 const fade = (l, k, a) => { l.alpha[k] = l.col[k * 8 + 3] = l.col[k * 8 + 7] = a; };
 const drawn = lines(edgeGeo, M);      // the edges of the shape it is turning into (or is)
-const leaving = lines(oldGeo, M);     // the edges of the shape it was, as they stood when it changed
+const leaving = lines(oldGeo, M * 3); // the edges that were showing when it changed, as they stood (room for a change cut short)
 const outline = lines(rimGeo, N * 3); // each shard's own outline, only while it is in the air
 edge.vertexColors = true;
 edge.transparent = true;
@@ -285,6 +285,7 @@ const flight = p => p < .5 ? 16 * p ** 5 : 1 - (-2 * p + 2) ** 5 / 2;
 
 // per shard, fixed when a change starts
 const wait = new Float32Array(N), lift = new Float32Array(N * 3), mid = new Float32Array(N * 6);
+const shine = new Float32Array(N), shone = new Float32Array(N);   // how bright each outline is now, and was when the change started
 const pair = new Int32Array(N), scratchPos = new Float32Array(N * 9), scratchCol = new Float32Array(N * 9);
 const ORDERS = [[0, 1, 2], [1, 2, 0], [2, 0, 1], [0, 2, 1], [2, 1, 0], [1, 0, 2]];
 const middle = (buf, k, out, at) => {
@@ -311,6 +312,7 @@ function depart() {
         }
     }
     scratchPos.set(from.pos); scratchCol.set(from.col);
+    for (let k = 0; k < N; k++) shone[k] = shine[pair[k]];
     for (let k = 0; k < N; k++) {
         const src = pair[k] * 9, at = k * 9;
         const fx = (scratchPos[src] + scratchPos[src + 3] + scratchPos[src + 6]) / 3;
@@ -339,11 +341,19 @@ function depart() {
         const high = Math.min(.5, .06 + far * .3);
         lift[k * 3] = ox / out * high; lift[k * 3 + 1] = oy / out * high + high * .25; lift[k * 3 + 2] = oz / out * high;
     }
-    // the edges: keep whichever set shows more as the one that leaves
-    const sum = l => { let s = 0; for (let k = 0; k < l.count; k++) s += l.alpha[k]; return s; };
-    if (sum(drawn) >= sum(leaving)) {
-        leaving.pos.set(drawn.pos); leaving.col.set(drawn.col); leaving.alpha.set(drawn.alpha); leaving.count = drawn.count;
-    }
+    // the edges: every one that still shows leaves from here, as faint as it is now. That is what
+    // is left of the shape before (if this change cuts another short) and what was drawn of this one
+    let n = 0;
+    const keep = (l, k) => {
+        const a = l.col[k * 8 + 3];
+        if (a < .01 || n >= leaving.alpha.length) return;
+        if (l === leaving) leaving.pos.copyWithin(n * 6, k * 6, k * 6 + 6);
+        else leaving.pos.set(l.pos.subarray(k * 6, k * 6 + 6), n * 6);
+        leaving.alpha[n++] = a;
+    };
+    for (let k = 0; k < leaving.count; k++) keep(leaving, k);
+    for (let k = 0; k < drawn.count; k++) keep(drawn, k);
+    leaving.count = n;
     for (let k = 0; k < leaving.count; k++) {
         const p = leaving.pos, at = k * 6;
         leaving.wait[k] = along((p[at] + p[at + 3]) / 2, (p[at + 1] + p[at + 4]) / 2);
@@ -358,6 +368,7 @@ function showShape(i, t, dt) {
     if (changed) {
         shape = i;
         if (!first) depart();   // from whatever is on screen now (also half way through an earlier change)
+        for (let k = o.segs.length; k < drawn.count; k++) fade(drawn, k, 0);   // no edge of the last shape is left in the buffer
         drawn.count = o.segs.length;
         if (first) { for (let k = 0; k < drawn.count; k++) fade(drawn, k, 1); }
         else {
@@ -382,7 +393,8 @@ function showShape(i, t, dt) {
         for (let k = 0; k < N; k++) {
             const e = flight(local(wait[k])), air = 4 * e * (1 - e), size = 1 - SHRINK * air, at = k * 9, m = k * 6;
             middle(tgt.pos, k, P[1], 0);
-            const glow = Math.min(1, air * 3) * .6;   // fainter than the drawn edges
+            // fainter than the drawn edges; a shard caught in the air by a new change keeps its outline a moment
+            const glow = shine[k] = Math.max(Math.min(1, air * 3) * .6, shone[k] * (1 - smooth(0, .25, progress)));
             for (let j = 0; j < 3; j++) for (let x = 0; x < 3; x++) {
                 const n = at + j * 3 + x, f0 = mid[m + x], t0 = P[1][x];
                 facePos[n] = f0 + (t0 - f0) * e + lift[k * 3 + x] * air + ((from.pos[n] - f0) * (1 - e) + (tgt.pos[n] - t0) * e) * size;
@@ -404,7 +416,7 @@ function showShape(i, t, dt) {
         for (let k = 0; k < drawn.count; k++) fade(drawn, k, smooth(.62, 1, local(drawn.wait[k])));
         outline.geo.attributes.position.needsUpdate = outline.geo.attributes.color.needsUpdate = true;
         leaving.geo.attributes.color.needsUpdate = drawn.geo.attributes.color.needsUpdate = true;
-        if (progress === 1) for (let k = 0; k < leaving.count; k++) leaving.alpha[k] = 0;
+        if (progress === 1) { leaving.count = 0; shine.fill(0); }
     }
     drawn.geo.setDrawRange(0, drawn.count * 2);
     leaving.geo.setDrawRange(0, leaving.count * 2);
