@@ -105,7 +105,9 @@
     text-wrap: pretty;
 }
 
+/* the "Our projects" button is not shown (the projects follow the intro closely); take this line out to bring it back */
 .hero .btn {
+    display: none;
     margin-top: var(--space-6);
     height: 48px;
     padding: 0 var(--space-5);
@@ -293,11 +295,6 @@ a.work:focus-visible {
         display: none;
     }
 
-    /* the projects are already on screen, so the button that jumps to them is not needed */
-    .hero .btn {
-        display: none;
-    }
-
     /* the words stand on the left, in line with the header; the 3D object takes the right.
        The hero takes the room that is left, so the projects sit at the foot of the screen */
     .hero {
@@ -373,7 +370,7 @@ a.work:focus-visible {
 @media (max-width: 720px) {
     .hero {
         /* the object, then the title, and the projects start just under them, on the first screen */
-        padding: calc(var(--header-height) + var(--space-7) + 18svh) var(--gutter) var(--space-6);
+        padding: calc(var(--header-height) + var(--space-7) + 24svh) var(--gutter) var(--space-6);
     }
 
     /* two rows on every phone: "Crafting games" and "& interfaces" (the space after the & does not break) */

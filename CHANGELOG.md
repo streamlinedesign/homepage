@@ -4,6 +4,9 @@ All notable changes, newest first. `make release` turns Unreleased into a versio
 
 ## [Unreleased]
 
+- The 3D object morphs from one shape to the next (faces, edges and colours
+  slide into place) instead of shrinking away and growing back.
+- Phone: no "Our projects" button, and the 3D object is bigger.
 - Hermes is "A Rust GUI library".
 - Eat the king's chess pieces are hidden (`hidden` on `.pieces` in `index.html`;
   take it off to bring them back).
