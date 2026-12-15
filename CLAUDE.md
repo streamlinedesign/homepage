@@ -135,7 +135,8 @@ step, no tests, no database. three.js is vendored in `js/vendor/` (no npm).
   object is centred over the right pair of projects, the slogan sized to fill the left pair (the page is nearly as wide
   as the window there); elsewhere the slogan is centred (two rows on
   a phone) with the object above it. Each is its logo, name and one
-  line, with a thin rule under it in the text colour. No gradients,
+  line, with the same thin straight rule under it in the text colour, and no
+  full stop at the end of the line. No gradients,
   patterns, tags, versions or buttons in the sections; each section is one
   big link.
 - The Hermes and Triton logos come from the Daedalus design system artifact.
