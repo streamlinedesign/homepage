@@ -4,6 +4,8 @@ All notable changes, newest first. `make release` turns Unreleased into a versio
 
 ## [Unreleased]
 
+- Eat the king links to https://eat-the-king.org; Blueprint CSS links to its new
+  page, https://streamlinedesign.github.io/blueprint-paper/homepage/.
 - The 3D object's change of shape is smoother: every shape is cut into the same
   shards, each is paired with a near one of the next shape, and a wave runs
   across it. The edges let go, the shards fly a short arc in their own
