@@ -40,10 +40,10 @@ accent.color.set(VIOLET);
 bandOnViolet.color.set(VIOLET).lerp(new THREE.Color('#0a0a09'), .55);  // the dark bands of the violet book, as in the logo
 const edge = new THREE.LineBasicMaterial();
 
-// key light in the text colour from the upper left, a violet light from behind on the right
+// key light in the text colour from the upper left, a paper-coloured light from behind on the right
 const key = new THREE.DirectionalLight('#ffffff', 2.6);
 key.position.set(-4, 6, 8);
-const rim = new THREE.DirectionalLight(VIOLET, 5);
+const rim = new THREE.DirectionalLight('#fffabd', 5);
 rim.position.set(6, -1, -5);
 const ambient = new THREE.AmbientLight('#ffffff', .5);
 scene.add(key, rim, ambient);
@@ -177,7 +177,7 @@ function layout() {
     size = half * unit;
 
     // the area that takes a drag: a square round the object
-    const reach = half * 2.6;
+    const reach = half * 3;
     Object.assign(grab.style, { left: x - reach / 2 + 'px', top: y - reach / 2 + 'px', width: reach + 'px', height: reach + 'px' });
 }
 
@@ -222,7 +222,7 @@ addEventListener('pointermove', e => {
 // ---------- dragging turns it, all the way round, about the screen's own axes ----------
 
 // `turned` is what the visitor has added; it stays where they leave it and coasts to a stop.
-// A mouse turns it both ways. A finger turns it sideways only, so the page still scrolls up and down.
+// Mouse or finger, it turns both ways, like any 3D viewer.
 const turned = new THREE.Quaternion(), spin = { x: 0, y: 0 };
 const AXIS_X = new THREE.Vector3(1, 0, 0), AXIS_Y = new THREE.Vector3(0, 1, 0), step = new THREE.Quaternion();
 const twist = (ax, ay) => {
@@ -231,7 +231,7 @@ const twist = (ax, ay) => {
 let drag = null;
 grab.addEventListener('pointerdown', e => {
     if (e.button) return;
-    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), touch: e.pointerType === 'touch', moved: 0 };
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), moved: 0 };
     grab.setPointerCapture(e.pointerId);
     grab.classList.add('is-dragging');
     spin.x = spin.y = 0;
@@ -239,7 +239,7 @@ grab.addEventListener('pointerdown', e => {
 grab.addEventListener('pointermove', e => {
     if (!drag || e.pointerId !== drag.id) return;
     const now = performance.now(), dt = Math.max(now - drag.t, 1) / 1000;
-    const ay = (e.clientX - drag.x) * .012, ax = drag.touch ? 0 : (e.clientY - drag.y) * .012;
+    const ay = (e.clientX - drag.x) * .016, ax = (e.clientY - drag.y) * .016;
     drag.moved += Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y);
     twist(ax, ay);
     spin.x = ax / dt; spin.y = ay / dt;
@@ -251,7 +251,7 @@ const drop = e => {
     // a press that did not move is a click on the object itself (the switch flips)
     if (e.type === 'pointerup' && drag.moved < 6) { spin.x = spin.y = 0; OBJECTS[current].click(performance.now() / 1000); }
     drag = null;
-    since = performance.now() / 1000;                           // the turn at changing shape starts again
+    since = performance.now() / 1000 + HOLD;                    // it stays a while longer before changing shape
     grab.classList.remove('is-dragging');
 };
 grab.addEventListener('pointerup', drop);

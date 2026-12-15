@@ -16,10 +16,10 @@
 
     <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
     <!-- ?v= is VERSION: change it with every release so browsers do not pair a new page with old, cached styles or scripts -->
-    <link rel="stylesheet" href="css/site-font.css?v=0.4.3">
-    <link rel="stylesheet" href="css/tokens.css?v=0.4.3">
-    <link rel="stylesheet" href="css/base.css?v=0.4.3">
-    <link rel="stylesheet" href="css/home.css?v=0.4.3">
+    <link rel="stylesheet" href="css/site-font.css?v=0.4.4">
+    <link rel="stylesheet" href="css/tokens.css?v=0.4.4">
+    <link rel="stylesheet" href="css/base.css?v=0.4.4">
+    <link rel="stylesheet" href="css/home.css?v=0.4.4">
 </head>
 
 <body>
@@ -56,7 +56,7 @@
 
         <!-- the logo is fow-chess web/public/favicon.svg; the piece SVGs are copied from fow-chess web/src/pieces -->
         <!-- the whole section is the link; it goes to the repo until the game has a public page -->
-        <a class="work etk reveal" id="eat-the-king" href="https://github.com/streamlinedesign/fow-chess">
+        <a class="work etk" id="eat-the-king" href="https://github.com/streamlinedesign/fow-chess">
             <div class="work-row">
                 <svg class="logo" viewBox="2 0 92 92" role="img" aria-label="Eat the king logo: a king lying on its side" data-i18n-aria-label="etkLogoAlt"><g transform="rotate(-90 48 48)"><g fill="var(--fg)" stroke="var(--fg)" stroke-width="7" stroke-linejoin="round"><rect x="22" y="78" width="56" height="10" rx="2.5"/><path d="M32 78 C37 66 41 58 42 50 H58 C59 58 63 66 68 78 Z"/><rect x="35" y="44" width="30" height="7" rx="2"/><path d="M33 45 L29 29 C36 24 64 24 71 29 L67 45 Z"/><path d="M46.75 27 V20 H40.5 V14 H46.75 V8 H53.25 V14 H59.5 V20 H53.25 V27 Z"/></g><g fill="var(--bg)"><rect x="22" y="78" width="56" height="10" rx="2.5"/><path d="M32 78 C37 66 41 58 42 50 H58 C59 58 63 66 68 78 Z"/><rect x="35" y="44" width="30" height="7" rx="2"/><path d="M33 45 L29 29 C36 24 64 24 71 29 L67 45 Z"/><path d="M46.75 27 V20 H40.5 V14 H46.75 V8 H53.25 V14 H59.5 V20 H53.25 V27 Z"/></g><g fill="none" stroke="var(--fg)" stroke-width="2.75" stroke-linecap="round"><path d="M22 78 H78"/><path d="M35 51 H65"/><path d="M33 45 H67"/><path d="M34 32.5 C41 29.5 59 29.5 66 32.5"/></g></g></svg>
                 <div>
@@ -70,7 +70,7 @@
         </a>
 
         <!-- the logo is blueprint-paper docs/favicon.svg -->
-        <a class="work bp reveal" id="blueprint" href="https://streamlinedesign.github.io/blueprint-paper/">
+        <a class="work bp" id="blueprint" href="https://streamlinedesign.github.io/blueprint-paper/">
             <div class="work-row">
                 <svg class="logo" viewBox="0 0 32 32" role="img" aria-label="Blueprint CSS logo: a switch drawn on blueprint paper" data-i18n-aria-label="bpLogoAlt"><rect width="32" height="32" fill="#0B2F6E"/><path d="M0 8h32M0 16h32M0 24h32M8 0v32M16 0v32M24 0v32" stroke="#F2F6FF" stroke-opacity=".12"/><rect x="5.5" y="9.5" width="21" height="13" fill="none" stroke="#F2F6FF" stroke-width="2"/><rect x="16" y="13" width="6" height="6" fill="#F2F6FF"/></svg>
                 <div>
@@ -83,30 +83,28 @@
         </a>
 
         <!-- the logo is from the Daedalus design system (Logos); no public page yet, so the link is a stand-in that goes nowhere: put the real address in href -->
-        <a class="work hermes reveal" id="hermes" href="#hermes">
+        <a class="work hermes" id="hermes" href="#hermes">
             <div class="work-row">
                 <img class="logo logo-dae" src="img/logos/hermes.svg" alt="" width="72" height="72">
                 <div>
                     <h2>Hermes</h2>
                     <p data-i18n="hermesDesc">A Rust UI&nbsp;library.</p>
                 </div>
-                <svg class="go" width="20" height="20" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M8.15 3.15a.5.5 0 0 1 .7 0l4 4a.5.5 0 0 1 0 .7l-4 4a.5.5 0 0 1-.7-.7L11.29 8H2.5a.5.5 0 0 1 0-1h8.79L8.15 3.85a.5.5 0 0 1 0-.7Z" fill="currentColor"/></svg>
+                <span class="stamp" data-i18n="inDev">In development</span>
             </div>
-            <span class="stamp" data-i18n="inDev">In development</span>
             <svg class="rule" height="20" aria-hidden="true"><defs><pattern id="rule-hermes" width="64" height="20" patternUnits="userSpaceOnUse"><path d="M0 10 Q16 0 32 10 T64 10" fill="none" stroke="currentColor" stroke-width="1"/></pattern></defs><rect width="100%" height="20" fill="url(#rule-hermes)"/></svg>
         </a>
 
         <!-- as Hermes: logo from the Daedalus design system, stand-in link -->
-        <a class="work triton reveal" id="triton" href="#triton">
+        <a class="work triton" id="triton" href="#triton">
             <div class="work-row">
                 <img class="logo logo-dae" src="img/logos/triton.svg" alt="" width="72" height="72">
                 <div>
                     <h2>Triton</h2>
                     <p data-i18n="tritonDesc">A file manager built with&nbsp;Hermes.</p>
                 </div>
-                <svg class="go" width="20" height="20" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M8.15 3.15a.5.5 0 0 1 .7 0l4 4a.5.5 0 0 1 0 .7l-4 4a.5.5 0 0 1-.7-.7L11.29 8H2.5a.5.5 0 0 1 0-1h8.79L8.15 3.85a.5.5 0 0 1 0-.7Z" fill="currentColor"/></svg>
+                <span class="stamp" data-i18n="inDev">In development</span>
             </div>
-            <span class="stamp" data-i18n="inDev">In development</span>
             <svg class="rule" height="28" aria-hidden="true"><defs><pattern id="rule-triton" width="64" height="28" patternUnits="userSpaceOnUse"><path d="M0 6 Q16 2 32 6 T64 6" fill="none" stroke="currentColor" stroke-width="1"/><path d="M0 14 Q16 10 32 14 T64 14" fill="none" stroke="currentColor" stroke-width="1"/><path d="M0 22 Q16 18 32 22 T64 22" fill="none" stroke="currentColor" stroke-width="1"/></pattern></defs><rect width="100%" height="28" fill="url(#rule-triton)"/></svg>
         </a>
         </div>
@@ -121,15 +119,14 @@
         </div>
     </footer>
 
-    <script src="js/theme.js?v=0.4.3"></script>
-    <script src="js/reveal.js?v=0.4.3"></script>
-    <script src="js/lang.js?v=0.4.3"></script>
+    <script src="js/theme.js?v=0.4.4"></script>
+    <script src="js/lang.js?v=0.4.4"></script>
     <!-- the title's 3D object: fetched only where motion is welcome, after everything else -->
     <script>
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
             const s = document.createElement('script');
             s.type = 'module';
-            s.src = 'js/hero3d.js?v=0.4.3';
+            s.src = 'js/hero3d.js?v=0.4.4';
             document.body.append(s);
         }
     </script>
