@@ -4,6 +4,8 @@ All notable changes, newest first. `make release` turns Unreleased into a versio
 
 ## [Unreleased]
 
+- The 3D object's long thin triangles (the king's body, Triton's shelf) are cut
+  into compact pieces, so they no longer fly as needles when it changes shape.
 - Eat the king links to https://eat-the-king.org; Blueprint CSS links to its new
   page, https://streamlinedesign.github.io/blueprint-paper/homepage/.
 - The 3D object's change of shape is smoother: every shape is cut into the same
