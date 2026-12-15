@@ -4,6 +4,7 @@ All notable changes, newest first. `make release` turns Unreleased into a versio
 
 ## [Unreleased]
 
+- The Blueprint CSS link has no trailing slash (with it the page is a dead link).
 - The 3D object: pointing at another project while it is changing shape no
   longer flashes the outline of the shape before; the edges still showing
   fade from where they are.
