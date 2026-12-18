@@ -4,6 +4,9 @@ All notable changes, newest first. `make release` turns Unreleased into a versio
 
 ## [Unreleased]
 
+- The Blueprint CSS card opens its page: the link no longer ends in a slash
+  (`/blueprint-paper/homepage`, which is where GitHub Pages serves
+  `docs/homepage.html`).
 - The 3D object: pointing at another project while it is changing shape no
   longer flashes the outline of the shape before; the edges still showing
   fade from where they are.
